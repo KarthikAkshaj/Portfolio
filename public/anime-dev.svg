@@ -1,0 +1,106 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 400 500" fill="none">
+  <defs>
+    <linearGradient id="bodyGrad" x1="200" y1="0" x2="200" y2="500" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#8b5cf6" stop-opacity="0.9"/>
+      <stop offset="100%" stop-color="#4c1d95" stop-opacity="0.8"/>
+    </linearGradient>
+    <linearGradient id="screenGrad" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#1e1b4b"/>
+      <stop offset="100%" stop-color="#0f0a1e"/>
+    </linearGradient>
+    <radialGradient id="glowBg" cx="50%" cy="40%" r="50%">
+      <stop offset="0%" stop-color="#8b5cf6" stop-opacity="0.08"/>
+      <stop offset="100%" stop-color="#8b5cf6" stop-opacity="0"/>
+    </radialGradient>
+    <filter id="glow">
+      <feGaussianBlur stdDeviation="3" result="blur"/>
+      <feMerge>
+        <feMergeNode in="blur"/>
+        <feMergeNode in="SourceGraphic"/>
+      </feMerge>
+    </filter>
+  </defs>
+
+  <!-- Ambient glow -->
+  <ellipse cx="200" cy="220" rx="180" ry="200" fill="url(#glowBg)"/>
+
+  <!-- Hair (back) -->
+  <path d="M120 130 Q130 60 200 50 Q270 60 280 130 L290 180 Q280 160 260 155 L260 170 Q240 155 200 150 Q160 155 140 170 L140 155 Q120 160 110 180 Z" fill="#1a1a2e"/>
+
+  <!-- Head -->
+  <ellipse cx="200" cy="165" rx="65" ry="72" fill="#f0d9c0"/>
+
+  <!-- Hair (front bangs) -->
+  <path d="M135 140 Q140 100 170 85 Q190 78 200 80 Q210 78 230 85 Q260 100 265 140 Q250 115 230 110 Q215 105 200 108 Q185 105 170 110 Q150 115 135 140 Z" fill="#1a1a2e"/>
+  <!-- Side hair strands -->
+  <path d="M130 135 Q125 160 120 190 Q118 200 125 195 Q132 185 135 165 Z" fill="#1a1a2e"/>
+  <path d="M270 135 Q275 160 280 190 Q282 200 275 195 Q268 185 265 165 Z" fill="#1a1a2e"/>
+
+  <!-- Eyes -->
+  <ellipse cx="175" cy="170" rx="14" ry="15" fill="white"/>
+  <ellipse cx="225" cy="170" rx="14" ry="15" fill="white"/>
+  <ellipse cx="178" cy="172" rx="8" ry="9" fill="#4c1d95"/>
+  <ellipse cx="228" cy="172" rx="8" ry="9" fill="#4c1d95"/>
+  <ellipse cx="180" cy="169" rx="3" ry="3" fill="white"/>
+  <ellipse cx="230" cy="169" rx="3" ry="3" fill="white"/>
+
+  <!-- Eyebrows -->
+  <path d="M160 152 Q175 146 190 150" stroke="#1a1a2e" stroke-width="2.5" fill="none" stroke-linecap="round"/>
+  <path d="M210 150 Q225 146 240 152" stroke="#1a1a2e" stroke-width="2.5" fill="none" stroke-linecap="round"/>
+
+  <!-- Mouth (slight smile) -->
+  <path d="M188 198 Q200 206 212 198" stroke="#c4956a" stroke-width="2" fill="none" stroke-linecap="round"/>
+
+  <!-- Neck -->
+  <rect x="187" y="230" width="26" height="20" rx="4" fill="#f0d9c0"/>
+
+  <!-- Hoodie body -->
+  <path d="M120 250 Q120 240 150 238 L187 238 L213 238 L250 238 Q280 240 280 250 L290 400 Q290 420 270 420 L130 420 Q110 420 110 400 Z" fill="url(#bodyGrad)"/>
+
+  <!-- Hoodie collar -->
+  <path d="M165 238 Q175 260 200 265 Q225 260 235 238" stroke="#7c3aed" stroke-width="2" fill="none"/>
+
+  <!-- Hoodie pocket -->
+  <rect x="160" y="340" width="80" height="35" rx="8" fill="#7c3aed" opacity="0.3"/>
+
+  <!-- Arms -->
+  <path d="M120 260 Q90 290 80 330 Q75 350 90 355 L120 340 Q130 320 140 300 Z" fill="url(#bodyGrad)"/>
+  <path d="M280 260 Q310 290 320 330 Q325 350 310 355 L280 340 Q270 320 260 300 Z" fill="url(#bodyGrad)"/>
+
+  <!-- Hands -->
+  <ellipse cx="88" cy="352" rx="16" ry="13" fill="#f0d9c0"/>
+  <ellipse cx="312" cy="352" rx="16" ry="13" fill="#f0d9c0"/>
+
+  <!-- Laptop -->
+  <rect x="85" y="350" width="230" height="8" rx="2" fill="#27272a"/>
+  <rect x="100" y="290" width="200" height="62" rx="4" fill="#27272a" transform="rotate(-2, 200, 320)"/>
+  <rect x="106" y="294" width="188" height="52" rx="2" fill="url(#screenGrad)" transform="rotate(-2, 200, 320)"/>
+
+  <!-- Code lines on screen -->
+  <g transform="rotate(-2, 200, 320)" filter="url(#glow)">
+    <rect x="115" y="302" width="50" height="3" rx="1.5" fill="#8b5cf6" opacity="0.9"/>
+    <rect x="170" y="302" width="30" height="3" rx="1.5" fill="#a78bfa" opacity="0.6"/>
+    <rect x="115" y="310" width="20" height="3" rx="1.5" fill="#6d28d9" opacity="0.5"/>
+    <rect x="140" y="310" width="65" height="3" rx="1.5" fill="#8b5cf6" opacity="0.7"/>
+    <rect x="115" y="318" width="40" height="3" rx="1.5" fill="#a78bfa" opacity="0.6"/>
+    <rect x="160" y="318" width="45" height="3" rx="1.5" fill="#c4b5fd" opacity="0.4"/>
+    <rect x="115" y="326" width="70" height="3" rx="1.5" fill="#8b5cf6" opacity="0.8"/>
+    <rect x="115" y="334" width="25" height="3" rx="1.5" fill="#6d28d9" opacity="0.5"/>
+    <rect x="145" y="334" width="50" height="3" rx="1.5" fill="#a78bfa" opacity="0.6"/>
+  </g>
+
+  <!-- Floating code symbols -->
+  <text x="50" y="120" font-family="monospace" font-size="18" fill="#8b5cf6" opacity="0.3">&lt;/&gt;</text>
+  <text x="320" y="100" font-family="monospace" font-size="16" fill="#a78bfa" opacity="0.25">{}</text>
+  <text x="340" y="250" font-family="monospace" font-size="14" fill="#8b5cf6" opacity="0.2">//</text>
+  <text x="40" y="280" font-family="monospace" font-size="15" fill="#c4b5fd" opacity="0.2">fn()</text>
+  <text x="60" y="400" font-family="monospace" font-size="12" fill="#8b5cf6" opacity="0.15">0x1F</text>
+  <text x="310" y="420" font-family="monospace" font-size="14" fill="#a78bfa" opacity="0.2">[ ]</text>
+
+  <!-- Headphones -->
+  <path d="M130 150 Q130 100 200 90 Q270 100 270 150" stroke="#27272a" stroke-width="8" fill="none" stroke-linecap="round"/>
+  <rect x="118" y="145" width="18" height="30" rx="8" fill="#27272a"/>
+  <rect x="264" y="145" width="18" height="30" rx="8" fill="#27272a"/>
+  <rect x="120" y="148" width="14" height="24" rx="6" fill="#3f3f46"/>
+  <rect x="266" y="148" width="14" height="24" rx="6" fill="#3f3f46"/>
+</svg>
