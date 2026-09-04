@@ -71,7 +71,7 @@ export default function StackItem({ item }: StackItemProps) {
             className="hidden sm:flex items-center gap-1.5 absolute -top-9 left-1/2 -translate-x-1/2 whitespace-nowrap px-3 py-1 rounded-lg bg-bg-primary/95 border border-accent/30 shadow-xl shadow-black/20 backdrop-blur-xl z-30 pointer-events-none"
           >
             <span className="w-1.5 h-1.5 rounded-full bg-accent animate-pulse" />
-            <span className="font-mono text-[11px] font-medium text-text-primary">
+            <span className="text-[11px] font-medium text-text-primary">
               {item.usedIn}
             </span>
           </motion.div>

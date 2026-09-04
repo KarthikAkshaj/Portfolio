@@ -83,7 +83,7 @@ export default function HeroContent({
       {/* Main Heading */}
       <motion.h1
         variants={itemVariants}
-        className="font-mono text-4xl md:text-5xl lg:text-6xl font-bold text-slate-900 dark:text-text-primary leading-tight mt-6 tracking-tight"
+        className="text-4xl md:text-5xl lg:text-6xl font-bold text-slate-900 dark:text-text-primary leading-tight mt-6 tracking-tight"
       >
         Hi, I'm <span className="text-accent-dim dark:text-transparent dark:bg-clip-text dark:bg-gradient-to-r dark:from-accent dark:via-violet-300 dark:to-indigo-300 font-extrabold">{name}</span>
       </motion.h1>
@@ -91,7 +91,7 @@ export default function HeroContent({
       {/* Role */}
       <motion.p
         variants={itemVariants}
-        className="font-mono text-lg md:text-xl text-accent font-semibold mt-3 flex items-center gap-2"
+        className="text-lg md:text-xl text-accent font-semibold mt-3 flex items-center gap-2"
       >
         <Terminal size={18} />
         {role}
@@ -112,7 +112,7 @@ export default function HeroContent({
           showCursor={true}
           cursorCharacter="▋"
           cursorClassName="text-accent drop-shadow-[0_0_8px_rgba(83,74,183,0.8)] dark:drop-shadow-[0_0_8px_rgba(139,92,246,0.9)]"
-          className="text-slate-800 dark:text-white font-mono text-sm md:text-base font-medium leading-relaxed drop-shadow-[0_1px_4px_rgba(255,255,255,0.8)] dark:drop-shadow-[0_2px_12px_rgba(0,0,0,0.95)]"
+          className="text-slate-800 dark:text-white text-base md:text-lg font-medium leading-relaxed drop-shadow-[0_1px_4px_rgba(255,255,255,0.8)] dark:drop-shadow-[0_2px_12px_rgba(0,0,0,0.95)]"
         />
       </motion.div>
 
@@ -153,7 +153,7 @@ export default function HeroContent({
           }}
           className="shadow-xl shadow-accent/25 hover:shadow-accent/45 transition-all text-white"
         >
-          <span className="flex items-center gap-2 text-white font-mono text-sm font-semibold">
+          <span className="flex items-center gap-2 text-white text-sm font-semibold">
             Explore Projects
             <ArrowRight size={15} />
           </span>
@@ -164,7 +164,7 @@ export default function HeroContent({
           download="Karthik_Akshaj_Resume.pdf"
           target="_blank"
           rel="noopener noreferrer"
-          className="inline-flex items-center gap-2 px-4 py-2.5 rounded-xl border border-border-soft bg-surface-soft hover:bg-surface-soft-hover text-on-soft text-sm font-mono font-medium hover:text-on-soft-strong hover:border-accent transition-all duration-200 shadow-sm group/resume"
+          className="inline-flex items-center gap-2 px-4 py-2.5 rounded-xl border border-border-soft bg-surface-soft hover:bg-surface-soft-hover text-on-soft text-sm font-medium hover:text-on-soft-strong hover:border-accent transition-all duration-200 shadow-sm group/resume"
         >
           <FileDown size={16} className="text-accent group-hover/resume:-translate-y-0.5 transition-transform" />
           <span>Resume</span>
@@ -173,7 +173,7 @@ export default function HeroContent({
         <button
           type="button"
           onClick={copyEmail}
-          className="inline-flex items-center gap-2 px-4 py-2.5 rounded-xl border border-border-soft bg-surface-soft hover:bg-surface-soft-hover text-on-soft text-sm font-mono font-medium hover:text-on-soft-strong hover:border-accent transition-all duration-200 shadow-sm"
+          className="inline-flex items-center gap-2 px-4 py-2.5 rounded-xl border border-border-soft bg-surface-soft hover:bg-surface-soft-hover text-on-soft text-sm font-medium hover:text-on-soft-strong hover:border-accent transition-all duration-200 shadow-sm"
         >
           {copied ? (
             <>

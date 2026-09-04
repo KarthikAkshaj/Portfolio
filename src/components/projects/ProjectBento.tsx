@@ -127,7 +127,7 @@ export default function ProjectBento({ project, index }: ProjectBentoProps) {
               href={project.github}
               target="_blank"
               rel="noopener noreferrer"
-              className="group/btn inline-flex items-center gap-1.5 px-3 py-1.5 rounded-xl border border-accent/30 bg-accent/10 hover:bg-accent text-accent hover:text-white text-xs font-mono font-medium transition-all duration-200 shadow-xs hover:shadow-md hover:shadow-accent/25 hover:-translate-y-0.5"
+              className="group/btn inline-flex items-center gap-1.5 px-3 py-1.5 rounded-xl border border-accent/30 bg-accent/10 hover:bg-accent text-accent hover:text-white text-xs font-medium transition-all duration-200 shadow-xs hover:shadow-md hover:shadow-accent/25 hover:-translate-y-0.5"
               title={`View ${project.title} GitHub Repository`}
             >
               <Github size={13} className="group-hover/btn:rotate-12 transition-transform duration-200" />
@@ -140,7 +140,7 @@ export default function ProjectBento({ project, index }: ProjectBentoProps) {
               href={project.live}
               target="_blank"
               rel="noopener noreferrer"
-              className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-xl bg-accent text-white text-xs font-mono font-medium hover:bg-accent-dim transition-all duration-200 shadow-xs hover:shadow-md hover:shadow-accent/25 hover:-translate-y-0.5"
+              className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-xl bg-accent text-white text-xs font-medium hover:bg-accent-dim transition-all duration-200 shadow-xs hover:shadow-md hover:shadow-accent/25 hover:-translate-y-0.5"
               title={`Open ${project.title} Live Preview`}
             >
               <ExternalLink size={13} />
@@ -166,10 +166,10 @@ export default function ProjectBento({ project, index }: ProjectBentoProps) {
               </span>
             </div>
 
-            <h3 className="font-mono text-2xl md:text-3xl font-bold text-text-primary tracking-tight">
+            <h3 className="text-2xl md:text-3xl font-bold text-text-primary tracking-tight">
               {project.title}
             </h3>
-            <p className="text-accent text-xs font-mono font-medium mt-1.5 leading-snug">
+            <p className="text-accent text-sm font-medium mt-1.5 leading-snug">
               {project.subtitle}
             </p>
 

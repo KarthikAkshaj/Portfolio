@@ -18,7 +18,7 @@ export default function LearningPathSection() {
               <Compass size={14} />
               <span>Milestones & Growth</span>
             </div>
-            <ScrollFloat className="font-mono text-3xl md:text-4xl lg:text-5xl font-bold text-text-primary">
+            <ScrollFloat className="text-3xl md:text-4xl lg:text-5xl font-bold text-text-primary tracking-tight">
               My Journey
             </ScrollFloat>
             <motion.p

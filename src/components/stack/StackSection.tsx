@@ -28,7 +28,7 @@ export default function StackSection() {
               <Layers size={14} />
               <span>Tooling & Ecosystem</span>
             </div>
-            <ScrollFloat className="font-mono text-3xl md:text-4xl lg:text-5xl font-bold text-text-primary">
+            <ScrollFloat className="text-3xl md:text-4xl lg:text-5xl font-bold text-text-primary tracking-tight">
               Tech Stack
             </ScrollFloat>
             <motion.p
@@ -105,7 +105,7 @@ export default function StackSection() {
 
         {/* Stack Items Grid */}
         {filteredItems.length === 0 ? (
-          <div className="py-16 text-center text-sm font-mono text-text-muted">
+          <div className="py-16 text-center text-sm text-text-muted">
             No technologies found matching "{searchQuery}".
           </div>
         ) : (

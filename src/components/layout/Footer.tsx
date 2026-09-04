@@ -63,7 +63,7 @@ export default function Footer() {
                 <li key={link.href}>
                   <a
                     href={link.href}
-                    className="font-mono text-sm text-text-secondary hover:text-accent transition-colors duration-200"
+                    className="text-sm text-text-secondary hover:text-accent transition-colors duration-200"
                   >
                     {link.label}
                   </a>
@@ -84,7 +84,7 @@ export default function Footer() {
                     href={href}
                     target={label === "Email" ? undefined : "_blank"}
                     rel={label === "Email" ? undefined : "noopener noreferrer"}
-                    className="inline-flex items-center gap-2 font-mono text-sm text-text-secondary hover:text-accent transition-colors duration-200"
+                    className="inline-flex items-center gap-2 text-sm text-text-secondary hover:text-accent transition-colors duration-200"
                   >
                     <Icon size={14} />
                     {label}
@@ -104,7 +104,7 @@ export default function Footer() {
                 <span className="absolute inline-flex h-full w-full animate-ping rounded-full bg-emerald-400 opacity-75" />
                 <span className="relative inline-flex h-2.5 w-2.5 rounded-full bg-emerald-500" />
               </span>
-              <span className="font-mono text-sm text-text-secondary">
+              <span className="text-sm text-text-secondary">
                 Open to opportunities
               </span>
             </div>
@@ -121,7 +121,7 @@ export default function Footer() {
           </p>
           <a
             href="#hero"
-            className="inline-flex items-center gap-1.5 font-mono text-xs text-text-muted hover:text-accent transition-colors duration-200"
+            className="inline-flex items-center gap-1.5 text-xs text-text-muted hover:text-accent transition-colors duration-200"
           >
             Back to top
             <ArrowUp size={12} />

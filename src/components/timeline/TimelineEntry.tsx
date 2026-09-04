@@ -101,7 +101,7 @@ export default function TimelineEntry({ entry, index }: TimelineEntryProps) {
                 <span>{entry.subtitle}</span>
               </span>
 
-              <h3 className="font-mono text-lg lg:text-xl font-bold text-text-primary mt-3 group-hover:text-accent transition-colors duration-200">
+              <h3 className="text-lg lg:text-xl font-bold text-text-primary mt-3 group-hover:text-accent transition-colors duration-200">
                 {entry.title}
               </h3>
             </div>
@@ -185,7 +185,7 @@ export default function TimelineEntry({ entry, index }: TimelineEntryProps) {
               </motion.span>
             </div>
 
-            <h3 className="font-mono text-base sm:text-lg font-bold text-text-primary mt-1">
+            <h3 className="text-base sm:text-lg font-bold text-text-primary mt-1">
               {entry.title}
             </h3>
 

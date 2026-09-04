@@ -273,7 +273,7 @@ export default function SpecularButton({
       type={type}
       disabled={disabled}
       onClick={onClick}
-      className={`relative inline-flex items-center justify-center font-mono font-medium tracking-wide transition-all duration-150 active:scale-97 disabled:opacity-50 disabled:cursor-not-allowed select-none outline-none ${sizeClasses} ${className}`.trim()}
+      className={`relative inline-flex items-center justify-center font-medium tracking-wide transition-all duration-150 active:scale-97 disabled:opacity-50 disabled:cursor-not-allowed select-none outline-none ${sizeClasses} ${className}`.trim()}
       style={{
         borderRadius: `${radius}px`,
         color: textColor,

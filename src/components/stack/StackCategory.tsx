@@ -19,7 +19,7 @@ export default function StackCategory({ title, items, index }: StackCategoryProp
     >
       {/* Category label */}
       <div className="flex flex-col gap-3">
-        <h3 className="font-mono text-2xl md:text-3xl lg:text-4xl font-bold text-text-primary uppercase tracking-wider">
+        <h3 className="text-2xl md:text-3xl lg:text-4xl font-bold text-text-primary uppercase tracking-wider">
           {title}
         </h3>
         <div className="h-1 w-12 bg-accent rounded-full" />

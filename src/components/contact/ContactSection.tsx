@@ -125,7 +125,7 @@ export default function ContactSection() {
       <div className="max-w-6xl mx-auto relative z-10">
         {/* Section Header */}
         <div className="text-center max-w-2xl mx-auto mb-16 flex flex-col items-center">
-          <ScrollFloat className="font-mono text-3xl md:text-4xl lg:text-5xl font-bold text-text-primary justify-center">
+          <ScrollFloat className="text-3xl md:text-4xl lg:text-5xl font-bold text-text-primary tracking-tight justify-center">
             Get in Touch
           </ScrollFloat>
           <p className="text-text-secondary text-sm md:text-base mt-4 leading-relaxed max-w-lg">
@@ -199,15 +199,15 @@ export default function ContactSection() {
 
           {/* Right Column: Interactive Message Composer */}
           <div className="lg:col-span-7 p-6 md:p-8 rounded-3xl bg-bg-card/90 border border-border-accent/40 backdrop-blur-2xl shadow-xl shadow-accent/5">
-            <div className="flex items-center gap-2 text-text-primary font-mono text-lg font-bold mb-1">
+            <div className="flex items-center gap-2 text-text-primary text-lg font-bold mb-1">
               <MessageSquare size={18} className="text-accent" />
               <span>Send a Direct Message</span>
             </div>
-            <p className="text-xs font-mono text-text-muted mb-6">
+            <p className="text-sm text-text-muted mb-6">
               Drop a note below and it will launch right in your mail client.
             </p>
 
-            <form onSubmit={handleSubmit} className="space-y-4 font-mono text-xs">
+            <form onSubmit={handleSubmit} className="space-y-4 text-sm">
               <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
                 <div>
                   <label className="block text-text-secondary mb-1.5 font-medium">
@@ -268,7 +268,7 @@ export default function ContactSection() {
               <button
                 type="submit"
                 disabled={isSubmitting}
-                className="w-full inline-flex items-center justify-center gap-2 px-6 py-3 rounded-xl bg-accent text-white font-mono text-sm font-semibold hover:bg-accent-dim transition-all duration-200 shadow-lg shadow-accent/25 hover:shadow-accent/40 disabled:opacity-50"
+                className="w-full inline-flex items-center justify-center gap-2 px-6 py-3 rounded-xl bg-accent text-white text-sm font-semibold hover:bg-accent-dim transition-all duration-200 shadow-lg shadow-accent/25 hover:shadow-accent/40 disabled:opacity-50"
               >
                 {isSubmitting ? (
                   <span>Preparing Message...</span>

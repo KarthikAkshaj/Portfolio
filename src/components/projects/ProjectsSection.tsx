@@ -31,7 +31,7 @@ export default function ProjectsSection() {
               <Code2 size={14} />
               <span>Selected Work & Engineering Artifacts</span>
             </div>
-            <ScrollFloat className="font-mono text-3xl md:text-4xl lg:text-5xl font-bold text-text-primary">
+            <ScrollFloat className="text-3xl md:text-4xl lg:text-5xl font-bold text-text-primary tracking-tight">
               Featured Projects
             </ScrollFloat>
             <motion.p
