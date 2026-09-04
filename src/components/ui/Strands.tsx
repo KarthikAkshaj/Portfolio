@@ -237,8 +237,9 @@ export default function Strands({
   className = "",
   style,
 }: StrandsProps) {
-  const propsRef = useRef<StrandsProps>({});
-  propsRef.current = {
+  // Latest props for the render loop to read. Seeded on first render, then kept
+  // current from an effect — writing a ref during render is not allowed.
+  const latestProps: StrandsProps = {
     colors,
     count,
     speed,
@@ -258,6 +259,11 @@ export default function Strands({
     dispersion,
     glassSize,
   };
+
+  const propsRef = useRef<StrandsProps>(latestProps);
+  useEffect(() => {
+    propsRef.current = latestProps;
+  });
 
   const ctnDom = useRef<HTMLDivElement>(null);
 

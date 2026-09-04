@@ -57,8 +57,6 @@ export default function OptionWheel({
   const targetRef = useRef(defaultSelected);
   const rafRef = useRef<number | null>(null);
   const lastRef = useRef(0);
-  // eslint-disable-next-line @typescript-eslint/no-explicit-any
-  const cfgRef = useRef<any>({});
   const onChangeRef = useRef(onChange);
   const onSelectRef = useRef(onSelect);
   const selectedRef = useRef(defaultSelected);
@@ -76,9 +74,7 @@ export default function OptionWheel({
       ? parseFloat(getComputedStyle(document.documentElement).fontSize) || 16
       : 16;
 
-  onChangeRef.current = onChange;
-  onSelectRef.current = onSelect;
-  cfgRef.current = {
+  const latestCfg = {
     count: items.length,
     items,
     rowH: Math.max(fontSize * spacing * remPx, 1),
@@ -97,6 +93,19 @@ export default function OptionWheel({
     textColor,
     activeColor,
   };
+
+  // Seeded on first render, refreshed after each one — the RAF loop and the
+  // pointer handlers all read these outside of render.
+  // eslint-disable-next-line @typescript-eslint/no-explicit-any
+  const cfgRef = useRef<any>(latestCfg);
+
+  useEffect(() => {
+    onChangeRef.current = onChange;
+    onSelectRef.current = onSelect;
+    cfgRef.current = latestCfg;
+  });
+
+  const runFrameRef = useRef<((now: number) => void) | null>(null);
 
   const runFrame = useCallback((now: number) => {
     const dt = Math.min((now - lastRef.current) / 1000, 0.05);
@@ -142,10 +151,15 @@ export default function OptionWheel({
       el.style.setProperty("--ow-p", Math.max(0, 1 - Math.min(dist, 1)).toFixed(4));
     }
 
-    rafRef.current = settled ? null : requestAnimationFrame(runFrame);
+    // Scheduled through a ref so the loop does not reference its own binding
+    // before it is declared. `startLoop` primes the ref before the first frame.
+    rafRef.current = settled
+      ? null
+      : requestAnimationFrame((t) => runFrameRef.current?.(t));
   }, []);
 
   const startLoop = useCallback(() => {
+    runFrameRef.current = runFrame;
     if (rafRef.current != null) {
       cancelAnimationFrame(rafRef.current);
     }

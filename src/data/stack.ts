@@ -154,18 +154,25 @@ export const stackItems: StackItemData[] = [
     usedIn: "Relational Schemas & Parameterized SQL Queries",
   },
   {
-    name: "Prompt Engineering & LLMs",
+    name: "LLMs & Prompting",
     icon: "gemini",
     category: "Databases & ML",
     level: "Production",
     usedIn: "Easy-Clicks AI Extraction & Structured Outputs",
   },
   {
-    name: "RAG & Vector DBs",
+    name: "RAG",
     icon: "rag",
     category: "Databases & ML",
     level: "Production",
-    usedIn: "reMedi Internship (Document Ingestion & Search)",
+    usedIn: "reMedi Internship (Document Ingestion & Retrieval)",
+  },
+  {
+    name: "Vector DBs",
+    icon: "vectordb",
+    category: "Databases & ML",
+    level: "Production",
+    usedIn: "reMedi Internship (Chunking & Semantic Search)",
   },
   {
     name: "PyTorch",

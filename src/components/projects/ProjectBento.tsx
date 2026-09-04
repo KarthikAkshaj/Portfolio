@@ -1,7 +1,20 @@
 import { type ReactNode } from "react";
 import { motion } from "motion/react";
-import { Github, ExternalLink, Calendar, CheckCircle2, ArrowUpRight } from "lucide-react";
+import { 
+  Github, 
+  ExternalLink, 
+  Calendar, 
+  CheckCircle2, 
+  ArrowUpRight, 
+  Flame
+} from "lucide-react";
 import type { ProjectData } from "../../data/projects";
+import {
+  PantryMatcherWidget,
+  NodeWorkflowWidget,
+  FrameSkipWidget,
+  BleRadarWidget,
+} from "./ProjectInteractiveWidgets";
 
 function BentoTile({
   children,
@@ -31,14 +44,14 @@ function BentoTile({
         ease: [0.25, 0.46, 0.45, 0.94] as const,
       }}
       onMouseMove={handleMouseMove}
-      className={`group/tile relative overflow-hidden rounded-2xl border border-border/80 bg-white dark:bg-bg-card/90 backdrop-blur-xl p-5 md:p-6 transition-all duration-200 ease-out hover:-translate-y-0.5 hover:border-accent/40 hover:shadow-xl hover:shadow-accent/5 dark:shadow-[inset_0_1px_0_rgba(255,255,255,0.06)] shadow-[inset_0_1px_0_rgba(255,255,255,0.8)] ${className}`}
+      className={`group/tile relative overflow-hidden rounded-2xl border border-border/80 bg-white dark:bg-bg-card/90 backdrop-blur-xl p-5 md:p-6 transition-all duration-300 ease-out hover:border-accent/40 hover:shadow-xl hover:shadow-accent/5 dark:shadow-[inset_0_1px_0_rgba(255,255,255,0.06)] shadow-[inset_0_1px_0_rgba(255,255,255,0.8)] ${className}`}
     >
       {/* Dynamic Cursor Spotlight Glow */}
       <div
         className="pointer-events-none absolute inset-0 opacity-0 transition-opacity duration-300 group-hover/tile:opacity-100"
         style={{
           background:
-            "radial-gradient(350px circle at var(--glow-x, 50%) var(--glow-y, 50%), rgba(83, 74, 183, 0.08), transparent 60%)",
+            "radial-gradient(400px circle at var(--glow-x, 50%) var(--glow-y, 50%), rgba(139, 92, 246, 0.08), transparent 60%)",
         }}
       />
       <div className="relative z-10">{children}</div>
@@ -57,6 +70,26 @@ export default function ProjectBento({ project, index }: ProjectBentoProps) {
   const getDomain = (title: string) => {
     return `${title.toLowerCase().replace(/[^a-z0-9]/g, "")}.dev`;
   };
+
+  // Select appropriate interactive widget based on project
+  const renderInteractiveWidget = () => {
+    switch (project.title.toLowerCase()) {
+      case "ownchef":
+        return <PantryMatcherWidget />;
+      case "easy-clicks":
+        return <NodeWorkflowWidget />;
+      case "strobe":
+        return <FrameSkipWidget />;
+      case "indoornav ble":
+        return <BleRadarWidget />;
+      default:
+        return null;
+    }
+  };
+
+  const hasWidget = ["ownchef", "easy-clicks", "strobe", "indoornav ble"].includes(
+    project.title.toLowerCase()
+  );
 
   return (
     <div className="rounded-3xl border border-border/80 bg-slate-50/70 dark:bg-[#0D0D14]/90 p-4 md:p-6 shadow-2xl relative overflow-hidden transition-all duration-300 hover:border-border-accent/60 dark:shadow-[inset_0_1px_0_rgba(255,255,255,0.08)]">
@@ -79,6 +112,12 @@ export default function ProjectBento({ project, index }: ProjectBentoProps) {
           <span className="px-2.5 py-0.5 rounded-full text-[10px] font-mono uppercase tracking-wider bg-accent/15 border border-accent/30 text-accent font-semibold ml-1">
             {project.category === "fullstack" ? "Full-Stack Web" : "Systems & AI"}
           </span>
+
+          {index === 0 && (
+            <span className="inline-flex items-center gap-1 px-2 py-0.5 rounded-full text-[10px] font-mono bg-amber-500/15 border border-amber-500/30 text-amber-500 font-semibold">
+              <Flame size={11} /> Flagship
+            </span>
+          )}
         </div>
 
         {/* Top GitHub & Live Links Bar */}
@@ -88,7 +127,7 @@ export default function ProjectBento({ project, index }: ProjectBentoProps) {
               href={project.github}
               target="_blank"
               rel="noopener noreferrer"
-              className="group/btn inline-flex items-center gap-1.5 px-3 py-1.5 rounded-xl border border-accent/30 bg-accent/10 hover:bg-accent text-accent hover:text-white text-xs font-mono font-medium transition-all duration-200 shadow-sm hover:shadow-md hover:shadow-accent/25 hover:-translate-y-0.5"
+              className="group/btn inline-flex items-center gap-1.5 px-3 py-1.5 rounded-xl border border-accent/30 bg-accent/10 hover:bg-accent text-accent hover:text-white text-xs font-mono font-medium transition-all duration-200 shadow-xs hover:shadow-md hover:shadow-accent/25 hover:-translate-y-0.5"
               title={`View ${project.title} GitHub Repository`}
             >
               <Github size={13} className="group-hover/btn:rotate-12 transition-transform duration-200" />
@@ -101,25 +140,32 @@ export default function ProjectBento({ project, index }: ProjectBentoProps) {
               href={project.live}
               target="_blank"
               rel="noopener noreferrer"
-              className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-xl bg-accent text-white text-xs font-mono font-medium hover:bg-accent-dim transition-all duration-200 shadow-sm hover:shadow-md hover:shadow-accent/25 hover:-translate-y-0.5"
+              className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-xl bg-accent text-white text-xs font-mono font-medium hover:bg-accent-dim transition-all duration-200 shadow-xs hover:shadow-md hover:shadow-accent/25 hover:-translate-y-0.5"
               title={`Open ${project.title} Live Preview`}
             >
               <ExternalLink size={13} />
               <span>Live Preview</span>
             </a>
           )}
-          <div className="flex items-center gap-1.5 text-text-muted text-xs font-mono pl-2 hidden sm:flex">
+          <div className="hidden sm:flex items-center gap-1.5 text-text-muted text-xs font-mono pl-2">
             <Calendar size={12} className="text-accent" />
             <span>{project.period}</span>
           </div>
         </div>
       </div>
 
-      {/* Grid Bento Layout (Clean 4-Box Layout) */}
-      <div className="grid grid-cols-1 md:grid-cols-12 gap-3.5">
-        {/* ── 1. Title & Tech Stack (col-span-5) ── */}
-        <BentoTile className="md:col-span-5 flex flex-col justify-between" delay={base}>
+      {/* Grid Bento Layout */}
+      <div className="grid grid-cols-1 lg:grid-cols-12 gap-3.5">
+        {/* ── 1. Title, Tech Stack & Metrics (col-span-5) ── */}
+        <BentoTile className="lg:col-span-5 flex flex-col justify-between" delay={base}>
           <div>
+            <div className="flex items-center gap-2 mb-2">
+              <span className="font-mono text-xs font-bold text-accent">01</span>
+              <span className="font-mono text-[11px] font-semibold text-text-muted uppercase tracking-wider">
+                CORE ARCHITECTURE
+              </span>
+            </div>
+
             <h3 className="font-mono text-2xl md:text-3xl font-bold text-text-primary tracking-tight">
               {project.title}
             </h3>
@@ -127,15 +173,35 @@ export default function ProjectBento({ project, index }: ProjectBentoProps) {
               {project.subtitle}
             </p>
 
-            <div className="flex flex-wrap gap-1.5 mt-5">
-              {project.tech.map((t) => (
-                <span
-                  key={t}
-                  className="px-2.5 py-1 rounded-lg text-xs font-mono bg-bg-secondary/80 border border-border/80 text-text-secondary hover:border-accent/40 hover:text-accent transition-colors"
-                >
-                  {t}
-                </span>
-              ))}
+            {/* Impact Metrics Badges */}
+            {project.metrics && project.metrics.length > 0 && (
+              <div className="flex flex-wrap gap-1.5 mt-4">
+                {project.metrics.map((metric) => (
+                  <span
+                    key={metric}
+                    className="inline-flex items-center gap-1 px-2.5 py-1 rounded-lg bg-emerald-500/10 border border-emerald-500/20 text-emerald-600 dark:text-emerald-400 text-[11px] font-mono font-medium"
+                  >
+                    <span>{metric}</span>
+                  </span>
+                ))}
+              </div>
+            )}
+
+            {/* Tech Stack Pills */}
+            <div className="mt-5">
+              <div className="text-[10px] font-mono text-text-muted uppercase tracking-wider mb-2">
+                Tech Stack
+              </div>
+              <div className="flex flex-wrap gap-1.5">
+                {project.tech.map((t) => (
+                  <span
+                    key={t}
+                    className="px-2.5 py-1 rounded-lg text-xs font-mono bg-bg-secondary/80 border border-border/80 text-text-secondary hover:border-accent/40 hover:text-accent transition-colors"
+                  >
+                    {t}
+                  </span>
+                ))}
+              </div>
             </div>
           </div>
 
@@ -145,40 +211,34 @@ export default function ProjectBento({ project, index }: ProjectBentoProps) {
           </div>
         </BentoTile>
 
-        {/* ── 2. What it does (col-span-7) ── */}
-        <BentoTile className="md:col-span-7 flex flex-col justify-between" delay={base + 0.03}>
-          <div>
-            <div className="flex items-center gap-2 mb-2.5">
-              <span className="font-mono text-xs font-bold text-accent">01</span>
-              <span className="font-mono text-[11px] font-semibold text-text-muted uppercase tracking-wider">
-                WHAT IT DOES
-              </span>
+        {/* ── 2. Interactive Feature Widget / Engineering Sandbox (col-span-7) ── */}
+        <BentoTile className="lg:col-span-7 flex flex-col justify-between" delay={base + 0.03}>
+          {hasWidget ? (
+            <div className="flex flex-col h-full justify-between">
+              {renderInteractiveWidget()}
             </div>
-            <p className="text-sm md:text-base text-text-secondary leading-relaxed font-sans">
-              {project.whatItDoes}
-            </p>
-          </div>
-
-          {/* Impact Metrics Banner */}
-          {project.metrics && project.metrics.length > 0 && (
-            <div className="flex flex-wrap gap-2 mt-4 pt-3 border-t border-border/40">
-              {project.metrics.map((metric) => (
-                <span
-                  key={metric}
-                  className="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-lg bg-emerald-500/10 border border-emerald-500/20 text-emerald-600 dark:text-emerald-400 text-xs font-mono font-medium"
-                >
-                  <span>{metric}</span>
-                </span>
-              ))}
+          ) : (
+            <div className="flex flex-col justify-between h-full">
+              <div>
+                <div className="flex items-center gap-2 mb-2.5">
+                  <span className="font-mono text-xs font-bold text-accent">02</span>
+                  <span className="font-mono text-[11px] font-semibold text-text-muted uppercase tracking-wider">
+                    WHAT IT DOES
+                  </span>
+                </div>
+                <p className="text-sm md:text-base text-text-secondary leading-relaxed font-sans">
+                  {project.whatItDoes}
+                </p>
+              </div>
             </div>
           )}
         </BentoTile>
 
-        {/* ── 3. Problem it Solves (col-span-5) ── */}
-        <BentoTile className="md:col-span-5 flex flex-col justify-between" delay={base + 0.06}>
+        {/* ── 3. Problem Solved (col-span-5) ── */}
+        <BentoTile className="lg:col-span-5 flex flex-col justify-between" delay={base + 0.06}>
           <div>
             <div className="flex items-center gap-2 mb-2.5">
-              <span className="font-mono text-xs font-bold text-accent">02</span>
+              <span className="font-mono text-xs font-bold text-accent">03</span>
               <span className="font-mono text-[11px] font-semibold text-text-muted uppercase tracking-wider">
                 THE PROBLEM SOLVED
               </span>
@@ -189,13 +249,13 @@ export default function ProjectBento({ project, index }: ProjectBentoProps) {
           </div>
         </BentoTile>
 
-        {/* ── 4. Key Highlights (col-span-7) ── */}
-        <BentoTile className="md:col-span-7 flex flex-col justify-between" delay={base + 0.09}>
+        {/* ── 4. Key Highlights & Architectural Features (col-span-7) ── */}
+        <BentoTile className="lg:col-span-7 flex flex-col justify-between" delay={base + 0.09}>
           <div>
             <div className="flex items-center gap-2 mb-2.5">
-              <span className="font-mono text-xs font-bold text-accent">03</span>
+              <span className="font-mono text-xs font-bold text-accent">04</span>
               <span className="font-mono text-[11px] font-semibold text-text-muted uppercase tracking-wider">
-                KEY HIGHLIGHTS
+                ENGINEERING HIGHLIGHTS
               </span>
             </div>
             <ul className="space-y-2.5">

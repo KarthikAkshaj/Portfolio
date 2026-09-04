@@ -112,10 +112,9 @@ export default function SpecularButton({
 }: SpecularButtonProps) {
   const btnRef = useRef<HTMLButtonElement>(null);
   const fxRef = useRef<HTMLSpanElement>(null);
-  // eslint-disable-next-line @typescript-eslint/no-explicit-any
-  const propsRef = useRef<any>({});
-
-  propsRef.current = {
+  // Latest props for the WebGL loop to read. Seeded on first render, then kept
+  // current from an effect — writing a ref during render is not allowed.
+  const latestProps = {
     radius,
     lineColor,
     baseColor,
@@ -128,6 +127,11 @@ export default function SpecularButton({
     proximity,
     autoAnimate,
   };
+
+  const propsRef = useRef(latestProps);
+  useEffect(() => {
+    propsRef.current = latestProps;
+  });
 
   useEffect(() => {
     const btn = btnRef.current;

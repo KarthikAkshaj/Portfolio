@@ -137,6 +137,7 @@ export default function ClickSpark({
       {/* Global fixed spark canvas covering the viewport */}
       <canvas
         ref={canvasRef}
+        style={{ viewTransitionName: "none" }}
         className="fixed inset-0 w-full h-full pointer-events-none select-none z-[9999]"
       />
       {children}

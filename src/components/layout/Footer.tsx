@@ -1,5 +1,5 @@
 import { motion } from "motion/react";
-import { Github, Linkedin, Mail, Code, ArrowUp } from "lucide-react";
+import { Github, Linkedin, Mail, ArrowUp } from "lucide-react";
 import { personal } from "../../data/personal";
 import Strands from "../ui/Strands";
 import { useTheme } from "../../context/ThemeContext";
@@ -16,7 +16,6 @@ const socials = [
   { icon: Github, href: personal.github, label: "GitHub" },
   { icon: Linkedin, href: personal.linkedin, label: "LinkedIn" },
   { icon: Mail, href: `mailto:${personal.email}`, label: "Email" },
-  { icon: Code, href: personal.codeforces, label: "Codeforces" },
 ];
 
 export default function Footer() {

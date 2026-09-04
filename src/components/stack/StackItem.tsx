@@ -82,7 +82,10 @@ export default function StackItem({ item }: StackItemProps) {
         <span className="w-6 h-6 sm:w-7 sm:h-7 shrink-0 group-hover:scale-110 transition-transform duration-200 flex items-center justify-center">
           <TechIcon name={item.icon} />
         </span>
-        <span className="font-mono text-xs sm:text-sm font-medium text-text-secondary group-hover:text-text-primary transition-colors duration-200 truncate">
+        <span
+          title={item.name}
+          className="font-mono text-xs sm:text-sm font-medium text-text-secondary group-hover:text-text-primary transition-colors duration-200 leading-snug"
+        >
           {item.name}
         </span>
       </div>

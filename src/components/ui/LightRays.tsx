@@ -336,7 +336,9 @@ export default function LightRays({
             if (canvas && canvas.parentNode) {
               canvas.parentNode.removeChild(canvas);
             }
-          } catch {}
+          } catch {
+            // Context teardown is best-effort; ignore driver-level failures.
+          }
         }
 
         rendererRef.current = null;

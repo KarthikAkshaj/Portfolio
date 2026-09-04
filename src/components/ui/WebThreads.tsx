@@ -24,6 +24,7 @@ interface WebThreadsProps {
   mouseInteraction?: boolean;
   mouseStrength?: number;
   className?: string;
+  active?: boolean;
 }
 
 const hexToRgb = (hex: string): [number, number, number] => {
@@ -190,9 +191,12 @@ export default function WebThreads({
   mouseInteraction = true,
   mouseStrength = 0.3,
   className = "",
+  active = true,
 }: WebThreadsProps) {
   const containerRef = useRef<HTMLDivElement>(null);
   const mouseRef = useRef({ enabled: true, strength: 0.3 });
+  const activeRef = useRef(active);
+  const controlsRef = useRef<{ tryStart: () => void; tryStop: () => void } | null>(null);
 
   useEffect(() => {
     const container = containerRef.current;
@@ -306,7 +310,7 @@ export default function WebThreads({
     };
 
     const tryStart = () => {
-      if (isVisible && isPageVisible && raf === 0) raf = requestAnimationFrame(loop);
+      if (isVisible && isPageVisible && activeRef.current && raf === 0) raf = requestAnimationFrame(loop);
     };
     const tryStop = () => {
       if (raf !== 0) {
@@ -314,11 +318,13 @@ export default function WebThreads({
         raf = 0;
       }
     };
+    controlsRef.current = { tryStart, tryStop };
 
     const io = new IntersectionObserver(
       ([entry]) => {
         isVisible = entry.isIntersecting;
-        isVisible ? tryStart() : tryStop();
+        if (isVisible) tryStart();
+        else tryStop();
       },
       { threshold: 0 }
     );
@@ -326,7 +332,8 @@ export default function WebThreads({
 
     const onVisibility = () => {
       isPageVisible = !document.hidden;
-      isPageVisible ? tryStart() : tryStop();
+      if (isPageVisible) tryStart();
+      else tryStop();
     };
     document.addEventListener("visibilitychange", onVisibility);
 
@@ -334,6 +341,7 @@ export default function WebThreads({
 
     return () => {
       tryStop();
+      controlsRef.current = null;
       ro.disconnect();
       io.disconnect();
       document.removeEventListener("visibilitychange", onVisibility);
@@ -343,10 +351,21 @@ export default function WebThreads({
       ctxMap.delete(container);
       try {
         container.removeChild(canvas);
-      } catch {}
+      } catch {
+        // Canvas was already detached — nothing to clean up.
+      }
       gl.getExtension("WEBGL_lose_context")?.loseContext();
     };
   }, []);
+
+  useEffect(() => {
+    activeRef.current = active;
+    if (active) {
+      controlsRef.current?.tryStart();
+    } else {
+      controlsRef.current?.tryStop();
+    }
+  }, [active]);
 
   useEffect(() => {
     const container = containerRef.current;

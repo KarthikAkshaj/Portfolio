@@ -22,7 +22,6 @@ interface CommandItem {
   title: string;
   category: "Navigation" | "Actions" | "Socials";
   icon: typeof Search;
-  shortcut?: string;
   action: () => void;
 }
 
@@ -64,7 +63,6 @@ export default function CommandPalette({ isOpen, onClose }: CommandPaletteProps)
       title: "Home / Hero",
       category: "Navigation",
       icon: Compass,
-      shortcut: "H",
       action: () => scrollToSection("hero", "Home"),
     },
     {
@@ -72,7 +70,6 @@ export default function CommandPalette({ isOpen, onClose }: CommandPaletteProps)
       title: "Tech Stack & Skills",
       category: "Navigation",
       icon: Terminal,
-      shortcut: "S",
       action: () => scrollToSection("stack", "Stack"),
     },
     {
@@ -80,7 +77,6 @@ export default function CommandPalette({ isOpen, onClose }: CommandPaletteProps)
       title: "Featured Projects",
       category: "Navigation",
       icon: Code2,
-      shortcut: "P",
       action: () => scrollToSection("projects", "Projects"),
     },
     {
@@ -88,7 +84,6 @@ export default function CommandPalette({ isOpen, onClose }: CommandPaletteProps)
       title: "Engineering Journey & Timeline",
       category: "Navigation",
       icon: Sparkles,
-      shortcut: "J",
       action: () => scrollToSection("learning-path", "Journey"),
     },
     {
@@ -96,7 +91,6 @@ export default function CommandPalette({ isOpen, onClose }: CommandPaletteProps)
       title: "Get in Touch / Contact Form",
       category: "Navigation",
       icon: ArrowRight,
-      shortcut: "C",
       action: () => scrollToSection("contact", "Contact"),
     },
     {
@@ -104,7 +98,6 @@ export default function CommandPalette({ isOpen, onClose }: CommandPaletteProps)
       title: "Download Resume (PDF)",
       category: "Actions",
       icon: FileDown,
-      shortcut: "R",
       action: () => {
         const link = document.createElement("a");
         link.href = "/resume.pdf";
@@ -122,7 +115,6 @@ export default function CommandPalette({ isOpen, onClose }: CommandPaletteProps)
       title: `Copy Email (${personal.email})`,
       category: "Actions",
       icon: Copy,
-      shortcut: "↵",
       action: copyEmail,
     },
     {
@@ -168,7 +160,9 @@ export default function CommandPalette({ isOpen, onClose }: CommandPaletteProps)
       category: "Actions",
       icon: FileText,
       action: () => {
-        window.location.href = `mailto:${personal.email}?subject=Inquiry%20regarding%20Software%20Engineering%20Roles`;
+        window.location.assign(
+          `mailto:${personal.email}?subject=Inquiry%20regarding%20Software%20Engineering%20Roles`
+        );
         onClose();
       },
     },
@@ -179,38 +173,54 @@ export default function CommandPalette({ isOpen, onClose }: CommandPaletteProps)
     cmd.category.toLowerCase().includes(query.toLowerCase())
   );
 
-  useEffect(() => {
+  // Reset while rendering rather than from an effect: React re-runs this pass
+  // immediately, so the palette never paints a frame of stale search state.
+  const [wasOpen, setWasOpen] = useState(isOpen);
+  if (isOpen !== wasOpen) {
+    setWasOpen(isOpen);
     if (isOpen) {
       setQuery("");
       setSelectedIndex(0);
-      setTimeout(() => inputRef.current?.focus(), 50);
     }
-  }, [isOpen]);
+  }
 
   useEffect(() => {
+    if (!isOpen) return;
+    const id = setTimeout(() => inputRef.current?.focus(), 50);
+    return () => clearTimeout(id);
+  }, [isOpen]);
+
+  // `filteredCommands` is a fresh array every render; keeping it behind a ref stops
+  // the keydown listener from being torn down and re-attached on each keystroke.
+  const commandsRef = useRef(filteredCommands);
+  useEffect(() => {
+    commandsRef.current = filteredCommands;
+  });
+
+  useEffect(() => {
+    if (!isOpen) return;
+
     const handleKeyDown = (e: KeyboardEvent) => {
-      if (!isOpen) return;
+      const list = commandsRef.current;
 
       if (e.key === "Escape") {
         e.preventDefault();
         onClose();
       } else if (e.key === "ArrowDown") {
         e.preventDefault();
-        setSelectedIndex((prev) => (prev + 1) % (filteredCommands.length || 1));
+        setSelectedIndex((prev) => (prev + 1) % (list.length || 1));
       } else if (e.key === "ArrowUp") {
         e.preventDefault();
-        setSelectedIndex((prev) =>
-          prev === 0 ? (filteredCommands.length || 1) - 1 : prev - 1
-        );
-      } else if (e.key === "Enter" && filteredCommands[selectedIndex]) {
+        setSelectedIndex((prev) => (prev === 0 ? (list.length || 1) - 1 : prev - 1));
+      } else if (e.key === "Enter" && list[selectedIndex]) {
         e.preventDefault();
-        filteredCommands[selectedIndex].action();
+        list[selectedIndex].action();
       }
     };
 
     window.addEventListener("keydown", handleKeyDown);
     return () => window.removeEventListener("keydown", handleKeyDown);
-  }, [isOpen, selectedIndex, filteredCommands, onClose]);
+  }, [isOpen, selectedIndex, onClose]);
 
   return (
     <AnimatePresence>
@@ -300,9 +310,9 @@ export default function CommandPalette({ isOpen, onClose }: CommandPaletteProps)
                         </div>
                       </div>
 
-                      {cmd.shortcut && (
-                        <kbd className="px-1.5 py-0.5 rounded text-[10px] font-mono bg-bg-secondary border border-border text-text-muted">
-                          {cmd.shortcut}
+                      {isSelected && (
+                        <kbd className="hidden sm:block px-1.5 py-0.5 rounded text-[10px] font-mono bg-bg-secondary border border-border text-text-muted shrink-0">
+                          ↵
                         </kbd>
                       )}
                     </button>

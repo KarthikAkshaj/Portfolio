@@ -4,12 +4,14 @@ interface SilkThreadsProps {
   threadCount?: number;
   speed?: number;
   className?: string;
+  active?: boolean;
 }
 
 export default function SilkThreads({
   threadCount = 6,
   speed = 0.8,
   className = "",
+  active = true,
 }: SilkThreadsProps) {
   const containerRef = useRef<HTMLDivElement>(null);
   const [dimensions, setDimensions] = useState({ width: 1440, height: 800 });
@@ -34,6 +36,8 @@ export default function SilkThreads({
   }, []);
 
   useEffect(() => {
+    if (!active) return;
+
     const handleMouseMove = (e: MouseEvent) => {
       if (!containerRef.current) return;
       const rect = containerRef.current.getBoundingClientRect();
@@ -45,9 +49,11 @@ export default function SilkThreads({
 
     window.addEventListener("mousemove", handleMouseMove);
     return () => window.removeEventListener("mousemove", handleMouseMove);
-  }, []);
+  }, [active]);
 
   useEffect(() => {
+    if (!active) return;
+
     let animId = 0;
     const { width, height } = dimensions;
 
@@ -100,7 +106,7 @@ export default function SilkThreads({
 
     animId = requestAnimationFrame(animate);
     return () => cancelAnimationFrame(animId);
-  }, [dimensions, threadCount, speed]);
+  }, [active, dimensions, threadCount, speed]);
 
   const gradients = [
     { from: "#3C3489", to: "#534AB7", width: 2.2, opacity: 0.85 },

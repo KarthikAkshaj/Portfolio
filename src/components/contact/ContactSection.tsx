@@ -25,7 +25,7 @@ export default function ContactSection() {
   const [formData, setFormData] = useState({
     name: "",
     email: "",
-    subject: "Software Engineering Opportunity / Project Discussion",
+    subject: "",
     message: "",
   });
 
@@ -72,7 +72,7 @@ export default function ContactSection() {
       setIsSubmitting(false);
       window.location.href = mailtoUrl;
       showToast("Opening Email Client...", "Your email composer has been launched.");
-      setFormData({ name: "", email: "", subject: "Software Engineering Opportunity / Project Discussion", message: "" });
+      setFormData({ name: "", email: "", subject: "", message: "" });
     }, 500);
   };
 
@@ -246,7 +246,7 @@ export default function ContactSection() {
                   type="text"
                   value={formData.subject}
                   onChange={(e) => setFormData({ ...formData, subject: e.target.value })}
-                  placeholder="Software Engineering Opportunity / Project Discussion"
+                  placeholder="e.g. Frontend role at Acme"
                   className="w-full px-3.5 py-2.5 rounded-xl bg-bg-secondary border border-border focus:border-accent text-text-primary placeholder:text-text-muted focus:outline-none transition-colors"
                 />
               </div>

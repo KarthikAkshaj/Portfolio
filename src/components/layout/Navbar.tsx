@@ -26,11 +26,65 @@ export default function Navbar({ onOpenCommandPalette }: NavbarProps) {
   const isClickingRef = useRef(false);
   const clickTimeoutRef = useRef<ReturnType<typeof setTimeout> | null>(null);
 
+  // Single rAF-throttled scroll listener drives both the shrink state and the
+  // active-section highlight. Positions are read from the live DOM on every
+  // frame, so sections that mount late (StackSection is lazy-loaded) are picked
+  // up automatically instead of being missed by a one-shot observer setup.
   useEffect(() => {
-    const onScroll = () => setScrolled(window.scrollY > 50);
+    let frame = 0;
+
+    const resolveActiveSection = () => {
+      // A section counts as active once its top edge crosses 35% of the viewport.
+      const marker = window.innerHeight * 0.35;
+      let active = 0;
+
+      for (let i = 0; i < sectionIds.length; i++) {
+        const el = document.getElementById(sectionIds[i]);
+        if (!el) continue;
+        if (el.getBoundingClientRect().top <= marker) active = i;
+      }
+
+      // The last section is often too short to ever cross the marker, so pin it
+      // once the page is scrolled to the bottom.
+      const atBottom =
+        window.innerHeight + window.scrollY >=
+        document.documentElement.scrollHeight - 4;
+      if (atBottom) active = sectionIds.length - 1;
+
+      return active;
+    };
+
+    const sync = () => {
+      frame = 0;
+      setScrolled(window.scrollY > 50);
+      if (isClickingRef.current) return;
+      const next = resolveActiveSection();
+      setActiveSection((prev) => (prev === next ? prev : next));
+    };
+
+    const onScroll = () => {
+      if (frame) return;
+      frame = requestAnimationFrame(sync);
+    };
+
+    // Deferred to the next frame so the first pass runs after layout settles.
+    frame = requestAnimationFrame(sync);
     window.addEventListener("scroll", onScroll, { passive: true });
-    return () => window.removeEventListener("scroll", onScroll);
+    window.addEventListener("resize", onScroll, { passive: true });
+    return () => {
+      if (frame) cancelAnimationFrame(frame);
+      window.removeEventListener("scroll", onScroll);
+      window.removeEventListener("resize", onScroll);
+    };
   }, []);
+
+  // Drop the pending click-lock timer if the navbar unmounts mid-scroll.
+  useEffect(
+    () => () => {
+      if (clickTimeoutRef.current) clearTimeout(clickTimeoutRef.current);
+    },
+    []
+  );
 
   const handleNavSelect = (index: number, href: string) => {
     setActiveSection(index);
@@ -45,30 +99,6 @@ export default function Navbar({ onOpenCommandPalette }: NavbarProps) {
       target.scrollIntoView({ behavior: "smooth" });
     }
   };
-
-  // Track which section is in view during manual scrolling
-  useEffect(() => {
-    const sections = sectionIds
-      .map((id) => document.getElementById(id))
-      .filter(Boolean) as HTMLElement[];
-    if (sections.length === 0) return;
-
-    const observer = new IntersectionObserver(
-      (entries) => {
-        if (isClickingRef.current) return;
-        for (const entry of entries) {
-          if (entry.isIntersecting) {
-            const idx = sectionIds.indexOf(entry.target.id);
-            if (idx !== -1) setActiveSection(idx);
-          }
-        }
-      },
-      { rootMargin: "-35% 0px -35% 0px", threshold: 0 }
-    );
-
-    sections.forEach((s) => observer.observe(s));
-    return () => observer.disconnect();
-  }, []);
 
   return (
     <>

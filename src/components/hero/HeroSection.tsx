@@ -5,9 +5,13 @@ import WebThreads from "../ui/WebThreads";
 import SilkThreads from "../ui/SilkThreads";
 import PixelBlast from "./PixelBlast";
 import { useTheme } from "../../context/ThemeContext";
+import { useMediaQuery } from "../../hooks/useMediaQuery";
 
 export default function HeroSection() {
   const { isDark } = useTheme();
+  // The backdrops below were only hidden with CSS, so the desktop build still
+  // spun up the mobile WebGL context (and vice versa). Gate the actual mount.
+  const isMobile = useMediaQuery("(max-width: 767px)");
 
   return (
     <section
@@ -22,27 +26,31 @@ export default function HeroSection() {
           WebkitMaskImage: "linear-gradient(to bottom, black 0%, black 80%, transparent 100%)",
         }}
       >
-        <PixelBlast
-          variant="square"
-          pixelSize={5}
-          color={isDark ? "#8B5CF6" : "#534AB7"}
-          patternDensity={0.55}
-          patternScale={2.5}
-          speed={0.35}
-          edgeFade={0.25}
-          transparent={true}
-        />
+        {isMobile && (
+          <PixelBlast
+            variant="square"
+            pixelSize={5}
+            color={isDark ? "#8B5CF6" : "#534AB7"}
+            patternDensity={0.55}
+            patternScale={2.5}
+            speed={0.35}
+            edgeFade={0.25}
+            transparent={true}
+          />
+        )}
       </div>
 
-      {/* Desktop: Dark Mode WebThreads (WebGL Neon Glow) vs Light Mode SilkThreads (Crisp Vector Silk Ribbons) */}
-      {isDark ? (
-        <div
-          className="absolute -top-12 -bottom-24 inset-x-0 z-0 pointer-events-auto hidden md:block"
-          style={{
-            maskImage: "linear-gradient(to bottom, transparent 0%, black 8%, black 78%, transparent 100%)",
-            WebkitMaskImage: "linear-gradient(to bottom, transparent 0%, black 8%, black 78%, transparent 100%)",
-          }}
-        >
+      {/* Desktop: Dark Mode WebThreads (WebGL Neon Glow) */}
+      <div
+        className={`absolute -top-12 -bottom-24 inset-x-0 z-0 hidden md:block transition-opacity duration-300 ${
+          isDark ? "opacity-100 pointer-events-auto" : "opacity-0 pointer-events-none"
+        }`}
+        style={{
+          maskImage: "linear-gradient(to bottom, transparent 0%, black 8%, black 78%, transparent 100%)",
+          WebkitMaskImage: "linear-gradient(to bottom, transparent 0%, black 8%, black 78%, transparent 100%)",
+        }}
+      >
+        {!isMobile && (
           <WebThreads
             color1="#5227FF"
             color2="#FF9FFC"
@@ -66,15 +74,25 @@ export default function HeroSection() {
             mouseInteraction={true}
             mouseStrength={0.3}
             className="w-full h-full"
+            active={isDark}
           />
-        </div>
-      ) : (
-        <SilkThreads
-          threadCount={6}
-          speed={0.8}
-          className="hidden md:block"
-        />
-      )}
+        )}
+      </div>
+
+      {/* Desktop: Light Mode SilkThreads (Crisp Vector Silk Ribbons) */}
+      <div
+        className={`hidden md:block transition-opacity duration-300 ${
+          !isDark ? "opacity-100 pointer-events-auto" : "opacity-0 pointer-events-none"
+        }`}
+      >
+        {!isMobile && (
+          <SilkThreads
+            threadCount={6}
+            speed={0.8}
+            active={!isDark}
+          />
+        )}
+      </div>
 
       <div className="relative z-10 max-w-7xl mx-auto w-full px-6 md:px-10 py-16 pointer-events-none">
         <div className="grid grid-cols-1 lg:grid-cols-12 gap-12 lg:gap-10 items-center">

@@ -61,7 +61,7 @@ export default function GooeyNav({
 
   const createParticle = useCallback(
     (i: number, t: number, d: [number, number], r: number): Particle => {
-      let rotate = noise(r / 10);
+      const rotate = noise(r / 10);
       return {
         start: getXY(d[0], particleCount - i, particleCount),
         end: getXY(d[1] + noise(7), particleCount - i, particleCount),

@@ -188,6 +188,35 @@ export const TechIcon: FC<TechIconProps> = ({ name, className = "w-full h-full",
           <path fill="#FFF" d="M40 38h48v12H40zm0 20h48v12H40zm0 20h32v12H40z" />
         </svg>
       );
+    case "gemini":
+      return (
+        <svg viewBox="0 0 128 128" className={className} {...props}>
+          <defs>
+            <linearGradient id="gem-a" x1="0%" y1="0%" x2="100%" y2="100%">
+              <stop offset="0%" stopColor="#4796E3" />
+              <stop offset="52%" stopColor="#9177C7" />
+              <stop offset="100%" stopColor="#D96570" />
+            </linearGradient>
+          </defs>
+          <path fill="url(#gem-a)" d="M64 8c1.9 24.6 22.5 45.2 47.1 47.1v17.8C86.5 74.8 65.9 95.4 64 120c-1.9-24.6-22.5-45.2-47.1-47.1V55.1C41.5 53.2 62.1 32.6 64 8z" />
+        </svg>
+      );
+    case "vectordb":
+      return (
+        <svg viewBox="0 0 128 128" className={className} {...props}>
+          <rect width="112" height="112" x="8" y="8" rx="24" fill="#0EA5E9" />
+          <g fill="#FFF">
+            <circle cx="42" cy="44" r="7" />
+            <circle cx="86" cy="38" r="7" />
+            <circle cx="64" cy="70" r="7" />
+            <circle cx="38" cy="88" r="7" />
+            <circle cx="90" cy="84" r="7" />
+          </g>
+          <g stroke="#FFF" strokeWidth="3.5" strokeLinecap="round" opacity=".75">
+            <path d="M42 44 64 70M86 38 64 70M64 70 38 88M64 70 90 84" />
+          </g>
+        </svg>
+      );
     default:
       return (
         <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" className={className} {...props}>

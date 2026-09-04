@@ -252,7 +252,9 @@ export default function SideRays({
             if (loseCtx) loseCtx.loseContext();
             const canvas = renderer.gl.canvas;
             if (canvas && canvas.parentNode) canvas.parentNode.removeChild(canvas);
-          } catch {}
+          } catch {
+            // Context teardown is best-effort; ignore driver-level failures.
+          }
         }
         rendererRef.current = null;
         uniformsRef.current = null;
