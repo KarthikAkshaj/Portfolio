@@ -1,4 +1,4 @@
-import { motion } from "motion/react";
+import { motion, useReducedMotion } from "motion/react";
 import { Github, Linkedin, Mail, ArrowUp } from "lucide-react";
 import { personal } from "../../data/personal";
 import Strands from "../ui/Strands";
@@ -20,13 +20,14 @@ const socials = [
 
 export default function Footer() {
   const { isDark } = useTheme();
+  const prefersReducedMotion = useReducedMotion();
 
   return (
     <footer className="bg-bg-primary relative overflow-hidden">
       {/* Animated Glowing Strands Wave Seam Divider */}
       <div className="relative w-full overflow-hidden flex items-center justify-center -mb-4 md:-mb-8 pointer-events-none">
         <div className="w-full max-w-4xl lg:max-w-5xl h-32 sm:h-40 md:h-44">
-          <Strands
+          {!prefersReducedMotion && <Strands
             colors={isDark ? ["#f97316", "#7c3aed", "#06b6d4"] : ["#2563eb", "#06b6d4", "#6366f1"]}
             count={3}
             speed={0.5}
@@ -40,7 +41,7 @@ export default function Footer() {
             opacity={isDark ? 1.0 : 0.65}
             scale={1.15}
             className="w-full h-full"
-          />
+          />}
         </div>
       </div>
 

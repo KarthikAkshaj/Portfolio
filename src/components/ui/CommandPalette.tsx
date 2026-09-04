@@ -255,7 +255,7 @@ export default function CommandPalette({ isOpen, onClose }: CommandPaletteProps)
                   setSelectedIndex(0);
                 }}
                 placeholder="Type a command or search..."
-                className="w-full bg-transparent font-mono text-sm text-text-primary placeholder:text-text-muted focus:outline-none"
+                className="w-full bg-transparent font-mono text-sm text-text-primary placeholder:text-text-muted"
               />
               <button
                 type="button"

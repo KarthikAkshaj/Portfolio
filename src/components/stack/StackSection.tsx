@@ -88,7 +88,7 @@ export default function StackSection() {
               value={searchQuery}
               onChange={(e) => setSearchQuery(e.target.value)}
               placeholder="Search stack..."
-              className="w-full pl-9 pr-8 py-2 rounded-xl bg-bg-card border border-border focus:border-accent text-xs font-mono text-text-primary placeholder:text-text-muted focus:outline-none transition-colors"
+              className="w-full pl-9 pr-8 py-2 rounded-xl bg-bg-card border border-border focus:border-accent text-xs font-mono text-text-primary placeholder:text-text-muted transition-colors"
             />
             {searchQuery && (
               <button

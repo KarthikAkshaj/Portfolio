@@ -1,4 +1,5 @@
 import { useEffect, useRef, useState, useCallback } from "react";
+import { useReducedMotion } from "motion/react";
 
 interface TextTypeProps {
   text: string | string[];
@@ -33,6 +34,7 @@ export default function TextType({
   const [currentTextIndex, setCurrentTextIndex] = useState(0);
   const [isVisible, setIsVisible] = useState(!startOnVisible);
   const containerRef = useRef<HTMLSpanElement>(null);
+  const prefersReducedMotion = useReducedMotion();
 
   const textArray = Array.isArray(text) ? text : [text];
 
@@ -53,7 +55,7 @@ export default function TextType({
   }, [startOnVisible]);
 
   useEffect(() => {
-    if (!isVisible) return;
+    if (!isVisible || prefersReducedMotion) return;
 
     let timeout: ReturnType<typeof setTimeout>;
     const currentText = textArray[currentTextIndex];
@@ -104,13 +106,29 @@ export default function TextType({
     loop,
     initialDelay,
     isVisible,
+    prefersReducedMotion,
   ]);
+
+  // Reduced motion: show the first line, typed by nobody.
+  if (prefersReducedMotion) {
+    return (
+      <span ref={containerRef} className={`inline ${className}`}>
+        {textArray[0]}
+      </span>
+    );
+  }
 
   return (
     <span ref={containerRef} className={`inline ${className}`}>
-      <span>{displayedText}</span>
+      {/* The animated text mutates on every keystroke, which a screen reader
+          would read out character by character. Expose one stable copy. */}
+      <span className="sr-only">{textArray[0]}</span>
+      <span aria-hidden="true">{displayedText}</span>
       {showCursor && (
-        <span className={`ml-0.5 inline-block animate-blink font-bold ${cursorClassName}`}>
+        <span
+          aria-hidden="true"
+          className={`ml-0.5 inline-block animate-blink font-bold ${cursorClassName}`}
+        >
           {cursorCharacter}
         </span>
       )}

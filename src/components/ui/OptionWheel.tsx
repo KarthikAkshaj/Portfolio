@@ -297,7 +297,7 @@ export default function OptionWheel({
       role="listbox"
       tabIndex={0}
       aria-label="Option wheel"
-      className={`relative w-full h-full overflow-hidden select-none touch-none outline-none ${
+      className={`relative w-full h-full overflow-hidden select-none touch-none ${
         isDragging ? "cursor-grabbing" : "cursor-grab"
       } ${className}`.trim()}
       style={{

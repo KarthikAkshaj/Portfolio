@@ -22,11 +22,14 @@ export default function ScrollFloat({
   let globalCharIndex = 0;
 
   return (
-    <Tag className={`inline-flex flex-wrap items-center gap-x-[0.28em] ${className}`}>
+    <Tag
+      aria-label={children}
+      className={`inline-flex flex-wrap items-center gap-x-[0.28em] ${className}`}
+    >
       {words.map((word, wordIdx) => {
         const chars = word.split("");
         return (
-          <span key={wordIdx} className="inline-flex whitespace-nowrap">
+          <span key={wordIdx} aria-hidden="true" className="inline-flex whitespace-nowrap">
             {chars.map((char) => {
               const charIndex = globalCharIndex++;
               return (

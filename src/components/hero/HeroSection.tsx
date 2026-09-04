@@ -6,12 +6,16 @@ import SilkThreads from "../ui/SilkThreads";
 import PixelBlast from "./PixelBlast";
 import { useTheme } from "../../context/ThemeContext";
 import { useMediaQuery } from "../../hooks/useMediaQuery";
+import { useReducedMotion } from "motion/react";
 
 export default function HeroSection() {
   const { isDark } = useTheme();
   // The backdrops below were only hidden with CSS, so the desktop build still
   // spun up the mobile WebGL context (and vice versa). Gate the actual mount.
   const isMobile = useMediaQuery("(max-width: 767px)");
+  // CSS cannot stop a WebGL render loop, so skip these canvases outright.
+  const prefersReducedMotion = useReducedMotion();
+  const showBackdrop = !prefersReducedMotion;
 
   return (
     <section
@@ -26,7 +30,7 @@ export default function HeroSection() {
           WebkitMaskImage: "linear-gradient(to bottom, black 0%, black 80%, transparent 100%)",
         }}
       >
-        {isMobile && (
+        {isMobile && showBackdrop && (
           <PixelBlast
             variant="square"
             pixelSize={5}
@@ -50,7 +54,7 @@ export default function HeroSection() {
           WebkitMaskImage: "linear-gradient(to bottom, transparent 0%, black 8%, black 78%, transparent 100%)",
         }}
       >
-        {!isMobile && (
+        {!isMobile && showBackdrop && (
           <WebThreads
             color1="#5227FF"
             color2="#FF9FFC"
@@ -85,7 +89,7 @@ export default function HeroSection() {
           !isDark ? "opacity-100 pointer-events-auto" : "opacity-0 pointer-events-none"
         }`}
       >
-        {!isMobile && (
+        {!isMobile && showBackdrop && (
           <SilkThreads
             threadCount={6}
             speed={0.8}

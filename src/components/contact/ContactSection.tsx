@@ -219,7 +219,7 @@ export default function ContactSection() {
                     value={formData.name}
                     onChange={(e) => setFormData({ ...formData, name: e.target.value })}
                     placeholder="e.g. Alex Smith"
-                    className="w-full px-3.5 py-2.5 rounded-xl bg-bg-secondary border border-border focus:border-accent text-text-primary placeholder:text-text-muted focus:outline-none transition-colors"
+                    className="w-full px-3.5 py-2.5 rounded-xl bg-bg-secondary border border-border focus:border-accent text-text-primary placeholder:text-text-muted transition-colors"
                   />
                 </div>
 
@@ -233,7 +233,7 @@ export default function ContactSection() {
                     value={formData.email}
                     onChange={(e) => setFormData({ ...formData, email: e.target.value })}
                     placeholder="alex@company.com"
-                    className="w-full px-3.5 py-2.5 rounded-xl bg-bg-secondary border border-border focus:border-accent text-text-primary placeholder:text-text-muted focus:outline-none transition-colors"
+                    className="w-full px-3.5 py-2.5 rounded-xl bg-bg-secondary border border-border focus:border-accent text-text-primary placeholder:text-text-muted transition-colors"
                   />
                 </div>
               </div>
@@ -247,7 +247,7 @@ export default function ContactSection() {
                   value={formData.subject}
                   onChange={(e) => setFormData({ ...formData, subject: e.target.value })}
                   placeholder="e.g. Frontend role at Acme"
-                  className="w-full px-3.5 py-2.5 rounded-xl bg-bg-secondary border border-border focus:border-accent text-text-primary placeholder:text-text-muted focus:outline-none transition-colors"
+                  className="w-full px-3.5 py-2.5 rounded-xl bg-bg-secondary border border-border focus:border-accent text-text-primary placeholder:text-text-muted transition-colors"
                 />
               </div>
 
@@ -261,7 +261,7 @@ export default function ContactSection() {
                   value={formData.message}
                   onChange={(e) => setFormData({ ...formData, message: e.target.value })}
                   placeholder="Hi Karthik, I came across your portfolio and would love to chat about..."
-                  className="w-full px-3.5 py-2.5 rounded-xl bg-bg-secondary border border-border focus:border-accent text-text-primary placeholder:text-text-muted focus:outline-none transition-colors resize-none font-sans text-xs md:text-sm"
+                  className="w-full px-3.5 py-2.5 rounded-xl bg-bg-secondary border border-border focus:border-accent text-text-primary placeholder:text-text-muted transition-colors resize-none font-sans text-xs md:text-sm"
                 />
               </div>
 

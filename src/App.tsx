@@ -1,4 +1,5 @@
 import { lazy, Suspense, useState, useEffect } from "react";
+import { useReducedMotion } from "motion/react";
 import Navbar from "./components/layout/Navbar";
 import Footer from "./components/layout/Footer";
 import HeroSection from "./components/hero/HeroSection";
@@ -13,6 +14,7 @@ import { ThemeProvider } from "./context/ThemeContext";
 
 export default function App() {
   const [commandPaletteOpen, setCommandPaletteOpen] = useState(false);
+  const prefersReducedMotion = useReducedMotion();
 
   useEffect(() => {
     const handleKeyDown = (e: KeyboardEvent) => {
@@ -33,12 +35,15 @@ export default function App() {
           sparkColor="#B19EEF"
           sparkSize={10}
           sparkRadius={18}
-          sparkCount={8}
+          sparkCount={prefersReducedMotion ? 0 : 8}
           duration={400}
         >
           <div className="min-h-screen bg-bg-primary font-sans overflow-x-hidden text-text-primary selection:bg-accent/30 selection:text-white">
+            <a href="#main" className="skip-link">
+              Skip to content
+            </a>
             <Navbar onOpenCommandPalette={() => setCommandPaletteOpen(true)} />
-            <main>
+            <main id="main">
               <HeroSection />
               <Suspense fallback={<div className="h-96" />}>
                 <StackSection />
