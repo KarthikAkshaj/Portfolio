@@ -20,6 +20,14 @@
   --color-border: #27272a;
   --color-border-accent: rgba(139, 92, 246, 0.3);
 
+  /* Soft accent-tinted surface used by hero chips, pills and icon buttons.
+     Light mode gives these a lilac wash; dark mode falls back to card greys. */
+  --color-surface-soft: #16161e;
+  --color-surface-soft-hover: #1c1c26;
+  --color-border-soft: #27272a;
+  --color-on-soft: #a1a1aa;
+  --color-on-soft-strong: #e4e4e7;
+
   --font-sans: "Inter", ui-sans-serif, system-ui, sans-serif;
   --font-mono: "JetBrains Mono", ui-monospace, SFMono-Regular, monospace;
 
@@ -59,6 +67,12 @@ html.light {
 
   --color-border: #e4e1f9;
   --color-border-accent: rgba(83, 74, 183, 0.35);
+
+  --color-surface-soft: #eeecfb;
+  --color-surface-soft-hover: #e3dff7;
+  --color-border-soft: #d9d5f7;
+  --color-on-soft: #3c3489;
+  --color-on-soft-strong: #2a2468;
 }
 
 html.light ::selection {

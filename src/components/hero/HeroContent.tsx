@@ -74,7 +74,7 @@ export default function HeroContent({
           Open to Opportunities
         </span>
 
-        <span className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full border border-[#d9d5f7] dark:border-border bg-[#eeecfb] dark:bg-bg-card/80 text-[#3c3489] dark:text-text-muted text-xs font-mono font-medium">
+        <span className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full border border-border-soft bg-surface-soft text-on-soft text-xs font-mono font-medium">
           <MapPin size={12} className="text-accent" />
           {location}
         </span>
@@ -85,13 +85,13 @@ export default function HeroContent({
         variants={itemVariants}
         className="font-mono text-4xl md:text-5xl lg:text-6xl font-bold text-slate-900 dark:text-text-primary leading-tight mt-6 tracking-tight"
       >
-        Hi, I'm <span className="text-[#3c3489] dark:text-transparent dark:bg-clip-text dark:bg-gradient-to-r dark:from-accent dark:via-violet-300 dark:to-indigo-300 font-extrabold">{name}</span>
+        Hi, I'm <span className="text-accent-dim dark:text-transparent dark:bg-clip-text dark:bg-gradient-to-r dark:from-accent dark:via-violet-300 dark:to-indigo-300 font-extrabold">{name}</span>
       </motion.h1>
 
       {/* Role */}
       <motion.p
         variants={itemVariants}
-        className="font-mono text-lg md:text-xl text-[#534ab7] dark:text-accent font-semibold mt-3 flex items-center gap-2"
+        className="font-mono text-lg md:text-xl text-accent font-semibold mt-3 flex items-center gap-2"
       >
         <Terminal size={18} />
         {role}
@@ -121,15 +121,15 @@ export default function HeroContent({
         variants={itemVariants}
         className="flex flex-wrap gap-2 mt-6 pt-2"
       >
-        <div className="flex items-center gap-1.5 px-3 py-1.5 rounded-lg bg-[#eeecfb] dark:bg-bg-card border border-[#d9d5f7] dark:border-border/80 text-[11px] font-mono text-[#3c3489] dark:text-text-secondary font-medium">
+        <div className="flex items-center gap-1.5 px-3 py-1.5 rounded-lg bg-surface-soft border border-border-soft text-[11px] font-mono text-on-soft font-medium">
           <Sparkles size={12} className="text-amber-500 dark:text-amber-400" />
           <span>CodeChef 5★ (2000+)</span>
         </div>
-        <div className="flex items-center gap-1.5 px-3 py-1.5 rounded-lg bg-[#eeecfb] dark:bg-bg-card border border-[#d9d5f7] dark:border-border/80 text-[11px] font-mono text-[#3c3489] dark:text-text-secondary font-medium">
+        <div className="flex items-center gap-1.5 px-3 py-1.5 rounded-lg bg-surface-soft border border-border-soft text-[11px] font-mono text-on-soft font-medium">
           <Sparkles size={12} className="text-accent" />
           <span>Codeforces Expert</span>
         </div>
-        <div className="flex items-center gap-1.5 px-3 py-1.5 rounded-lg bg-[#eeecfb] dark:bg-bg-card border border-[#d9d5f7] dark:border-border/80 text-[11px] font-mono text-[#3c3489] dark:text-text-secondary font-medium">
+        <div className="flex items-center gap-1.5 px-3 py-1.5 rounded-lg bg-surface-soft border border-border-soft text-[11px] font-mono text-on-soft font-medium">
           <Sparkles size={12} className="text-indigo-500 dark:text-cyan-400" />
           <span>8+ Open Source PRs</span>
         </div>
@@ -164,16 +164,16 @@ export default function HeroContent({
           download="Karthik_Akshaj_Resume.pdf"
           target="_blank"
           rel="noopener noreferrer"
-          className="inline-flex items-center gap-2 px-4 py-2.5 rounded-xl border border-[#d9d5f7] dark:border-border bg-[#eeecfb]/80 dark:bg-bg-card hover:bg-[#eeecfb] dark:hover:bg-bg-card-hover text-[#3c3489] dark:text-text-secondary text-sm font-mono font-medium hover:text-[#2a2468] dark:hover:text-text-primary hover:border-accent transition-all duration-200 shadow-sm group/resume"
+          className="inline-flex items-center gap-2 px-4 py-2.5 rounded-xl border border-border-soft bg-surface-soft hover:bg-surface-soft-hover text-on-soft text-sm font-mono font-medium hover:text-on-soft-strong hover:border-accent transition-all duration-200 shadow-sm group/resume"
         >
-          <FileDown size={16} className="text-[#534ab7] dark:text-accent group-hover/resume:-translate-y-0.5 transition-transform" />
+          <FileDown size={16} className="text-accent group-hover/resume:-translate-y-0.5 transition-transform" />
           <span>Resume</span>
         </a>
 
         <button
           type="button"
           onClick={copyEmail}
-          className="inline-flex items-center gap-2 px-4 py-2.5 rounded-xl border border-[#d9d5f7] dark:border-border bg-[#eeecfb]/80 dark:bg-bg-card hover:bg-[#eeecfb] dark:hover:bg-bg-card-hover text-[#3c3489] dark:text-text-secondary text-sm font-mono font-medium hover:text-[#2a2468] dark:hover:text-text-primary hover:border-accent transition-all duration-200 shadow-sm"
+          className="inline-flex items-center gap-2 px-4 py-2.5 rounded-xl border border-border-soft bg-surface-soft hover:bg-surface-soft-hover text-on-soft text-sm font-mono font-medium hover:text-on-soft-strong hover:border-accent transition-all duration-200 shadow-sm"
         >
           {copied ? (
             <>
@@ -182,7 +182,7 @@ export default function HeroContent({
             </>
           ) : (
             <>
-              <Copy size={16} className="text-[#534ab7] dark:text-text-muted" />
+              <Copy size={16} className="text-accent dark:text-text-muted" />
               <span>Copy Email</span>
             </>
           )}
@@ -193,7 +193,7 @@ export default function HeroContent({
             href={github}
             target="_blank"
             rel="noopener noreferrer"
-            className="p-2.5 rounded-xl border border-[#d9d5f7] dark:border-border bg-[#eeecfb]/80 dark:bg-bg-card hover:bg-[#eeecfb] dark:hover:bg-bg-card-hover text-[#3c3489] dark:text-text-secondary hover:text-[#2a2468] dark:hover:text-accent hover:border-accent transition-all shadow-sm"
+            className="p-2.5 rounded-xl border border-border-soft bg-surface-soft hover:bg-surface-soft-hover text-on-soft hover:text-on-soft-strong hover:border-accent transition-all shadow-sm"
             aria-label="GitHub Profile"
           >
             <Github size={18} />
@@ -202,7 +202,7 @@ export default function HeroContent({
             href={linkedin}
             target="_blank"
             rel="noopener noreferrer"
-            className="p-2.5 rounded-xl border border-[#d9d5f7] dark:border-border bg-[#eeecfb]/80 dark:bg-bg-card hover:bg-[#eeecfb] dark:hover:bg-bg-card-hover text-[#3c3489] dark:text-text-secondary hover:text-[#2a2468] dark:hover:text-accent hover:border-accent transition-all shadow-sm"
+            className="p-2.5 rounded-xl border border-border-soft bg-surface-soft hover:bg-surface-soft-hover text-on-soft hover:text-on-soft-strong hover:border-accent transition-all shadow-sm"
             aria-label="LinkedIn Profile"
           >
             <Linkedin size={18} />
