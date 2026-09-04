@@ -44,7 +44,7 @@ function BentoTile({
         ease: [0.25, 0.46, 0.45, 0.94] as const,
       }}
       onMouseMove={handleMouseMove}
-      className={`group/tile relative overflow-hidden rounded-2xl border border-border/80 bg-white dark:bg-bg-card/90 backdrop-blur-xl p-5 md:p-6 transition-all duration-300 ease-out hover:border-accent/40 hover:shadow-xl hover:shadow-accent/5 dark:shadow-[inset_0_1px_0_rgba(255,255,255,0.06)] shadow-[inset_0_1px_0_rgba(255,255,255,0.8)] ${className}`}
+      className={`group/tile relative overflow-hidden rounded-2xl border border-border/80 bg-white dark:bg-bg-card/90 backdrop-blur-xl p-5 md:p-6 transition-all duration-300 ease-out hover:border-text-muted/30 hover:shadow-xl hover:shadow-black/5 dark:shadow-[inset_0_1px_0_rgba(255,255,255,0.06)] shadow-[inset_0_1px_0_rgba(255,255,255,0.8)] ${className}`}
     >
       {/* Dynamic Cursor Spotlight Glow */}
       <div
@@ -109,7 +109,7 @@ export default function ProjectBento({ project, index }: ProjectBentoProps) {
           </span>
 
           {/* Category Badge */}
-          <span className="px-2.5 py-0.5 rounded-full text-[10px] font-mono uppercase tracking-wider bg-accent/15 border border-accent/30 text-accent font-semibold ml-1">
+          <span className="px-2.5 py-0.5 rounded-full text-[10px] font-mono uppercase tracking-wider bg-bg-secondary border border-border text-text-secondary font-semibold ml-1">
             {project.category === "fullstack" ? "Full-Stack Web" : "Systems & AI"}
           </span>
 
@@ -148,7 +148,7 @@ export default function ProjectBento({ project, index }: ProjectBentoProps) {
             </a>
           )}
           <div className="hidden sm:flex items-center gap-1.5 text-text-muted text-xs font-mono pl-2">
-            <Calendar size={12} className="text-accent" />
+            <Calendar size={12} className="text-text-muted" />
             <span>{project.period}</span>
           </div>
         </div>
@@ -160,7 +160,7 @@ export default function ProjectBento({ project, index }: ProjectBentoProps) {
         <BentoTile className="lg:col-span-5 flex flex-col justify-between" delay={base}>
           <div>
             <div className="flex items-center gap-2 mb-2">
-              <span className="font-mono text-xs font-bold text-accent">01</span>
+              <span className="font-mono text-xs font-bold text-text-muted">01</span>
               <span className="font-mono text-[11px] font-semibold text-text-muted uppercase tracking-wider">
                 CORE ARCHITECTURE
               </span>
@@ -169,7 +169,7 @@ export default function ProjectBento({ project, index }: ProjectBentoProps) {
             <h3 className="text-2xl md:text-3xl font-bold text-text-primary tracking-tight">
               {project.title}
             </h3>
-            <p className="text-accent text-sm font-medium mt-1.5 leading-snug">
+            <p className="text-text-secondary text-sm font-medium mt-1.5 leading-snug">
               {project.subtitle}
             </p>
 
@@ -196,7 +196,7 @@ export default function ProjectBento({ project, index }: ProjectBentoProps) {
                 {project.tech.map((t) => (
                   <span
                     key={t}
-                    className="px-2.5 py-1 rounded-lg text-xs font-mono bg-bg-secondary/80 border border-border/80 text-text-secondary hover:border-accent/40 hover:text-accent transition-colors"
+                    className="px-2.5 py-1 rounded-lg text-xs font-mono bg-bg-secondary/80 border border-border/80 text-text-secondary hover:border-text-muted/40 hover:text-text-primary transition-colors"
                   >
                     {t}
                   </span>
@@ -206,7 +206,7 @@ export default function ProjectBento({ project, index }: ProjectBentoProps) {
           </div>
 
           <div className="flex items-center gap-1.5 text-text-muted text-xs font-mono mt-6 pt-3 border-t border-border/40">
-            <Calendar size={12} className="text-accent" />
+            <Calendar size={12} className="text-text-muted" />
             <span>Timeline: {project.period}</span>
           </div>
         </BentoTile>
@@ -221,7 +221,7 @@ export default function ProjectBento({ project, index }: ProjectBentoProps) {
             <div className="flex flex-col justify-between h-full">
               <div>
                 <div className="flex items-center gap-2 mb-2.5">
-                  <span className="font-mono text-xs font-bold text-accent">02</span>
+                  <span className="font-mono text-xs font-bold text-text-muted">02</span>
                   <span className="font-mono text-[11px] font-semibold text-text-muted uppercase tracking-wider">
                     WHAT IT DOES
                   </span>
@@ -238,7 +238,7 @@ export default function ProjectBento({ project, index }: ProjectBentoProps) {
         <BentoTile className="lg:col-span-5 flex flex-col justify-between" delay={base + 0.06}>
           <div>
             <div className="flex items-center gap-2 mb-2.5">
-              <span className="font-mono text-xs font-bold text-accent">03</span>
+              <span className="font-mono text-xs font-bold text-text-muted">03</span>
               <span className="font-mono text-[11px] font-semibold text-text-muted uppercase tracking-wider">
                 THE PROBLEM SOLVED
               </span>
@@ -253,7 +253,7 @@ export default function ProjectBento({ project, index }: ProjectBentoProps) {
         <BentoTile className="lg:col-span-7 flex flex-col justify-between" delay={base + 0.09}>
           <div>
             <div className="flex items-center gap-2 mb-2.5">
-              <span className="font-mono text-xs font-bold text-accent">04</span>
+              <span className="font-mono text-xs font-bold text-text-muted">04</span>
               <span className="font-mono text-[11px] font-semibold text-text-muted uppercase tracking-wider">
                 ENGINEERING HIGHLIGHTS
               </span>
@@ -264,7 +264,7 @@ export default function ProjectBento({ project, index }: ProjectBentoProps) {
                   key={i}
                   className="text-xs md:text-sm text-text-secondary leading-relaxed flex items-start gap-2.5"
                 >
-                  <CheckCircle2 size={14} className="text-accent shrink-0 mt-0.5" />
+                  <CheckCircle2 size={14} className="text-text-muted shrink-0 mt-0.5" />
                   <span>{line}</span>
                 </li>
               ))}

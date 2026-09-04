@@ -164,7 +164,7 @@ export default function HeroContent({
           download="Karthik_Akshaj_Resume.pdf"
           target="_blank"
           rel="noopener noreferrer"
-          className="inline-flex items-center gap-2 px-4 py-2.5 rounded-xl border border-border-soft bg-surface-soft hover:bg-surface-soft-hover text-on-soft text-sm font-medium hover:text-on-soft-strong hover:border-accent transition-all duration-200 shadow-sm group/resume"
+          className="inline-flex items-center gap-2 px-4 py-2.5 rounded-xl border border-border-soft bg-surface-soft hover:bg-surface-soft-hover text-on-soft text-sm font-medium hover:text-on-soft-strong hover:border-on-soft/30 transition-all duration-200 shadow-sm group/resume"
         >
           <FileDown size={16} className="text-accent group-hover/resume:-translate-y-0.5 transition-transform" />
           <span>Resume</span>
@@ -173,7 +173,7 @@ export default function HeroContent({
         <button
           type="button"
           onClick={copyEmail}
-          className="inline-flex items-center gap-2 px-4 py-2.5 rounded-xl border border-border-soft bg-surface-soft hover:bg-surface-soft-hover text-on-soft text-sm font-medium hover:text-on-soft-strong hover:border-accent transition-all duration-200 shadow-sm"
+          className="inline-flex items-center gap-2 px-4 py-2.5 rounded-xl border border-border-soft bg-surface-soft hover:bg-surface-soft-hover text-on-soft text-sm font-medium hover:text-on-soft-strong hover:border-on-soft/30 transition-all duration-200 shadow-sm"
         >
           {copied ? (
             <>
@@ -193,7 +193,7 @@ export default function HeroContent({
             href={github}
             target="_blank"
             rel="noopener noreferrer"
-            className="p-2.5 rounded-xl border border-border-soft bg-surface-soft hover:bg-surface-soft-hover text-on-soft hover:text-on-soft-strong hover:border-accent transition-all shadow-sm"
+            className="p-2.5 rounded-xl border border-border-soft bg-surface-soft hover:bg-surface-soft-hover text-on-soft hover:text-on-soft-strong hover:border-on-soft/30 transition-all shadow-sm"
             aria-label="GitHub Profile"
           >
             <Github size={18} />
@@ -202,7 +202,7 @@ export default function HeroContent({
             href={linkedin}
             target="_blank"
             rel="noopener noreferrer"
-            className="p-2.5 rounded-xl border border-border-soft bg-surface-soft hover:bg-surface-soft-hover text-on-soft hover:text-on-soft-strong hover:border-accent transition-all shadow-sm"
+            className="p-2.5 rounded-xl border border-border-soft bg-surface-soft hover:bg-surface-soft-hover text-on-soft hover:text-on-soft-strong hover:border-on-soft/30 transition-all shadow-sm"
             aria-label="LinkedIn Profile"
           >
             <Linkedin size={18} />

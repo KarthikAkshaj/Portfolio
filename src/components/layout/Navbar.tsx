@@ -241,7 +241,7 @@ export default function Navbar({ onOpenCommandPalette }: NavbarProps) {
               </div>
               <button
                 type="button"
-                className="p-2 rounded-full border border-border bg-bg-secondary text-text-secondary hover:text-accent hover:border-accent transition-colors"
+                className="p-2 rounded-full border border-border bg-bg-secondary text-text-secondary hover:text-accent hover:border-text-muted/40 transition-colors"
                 onClick={() => setMobileOpen(false)}
                 aria-label="Close menu"
               >

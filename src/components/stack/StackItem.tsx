@@ -49,7 +49,7 @@ export default function StackItem({ item }: StackItemProps) {
       onMouseMove={handleMouseMove}
       onMouseEnter={() => setIsHovered(true)}
       onMouseLeave={() => setIsHovered(false)}
-      className="group relative flex items-center justify-between px-3.5 sm:px-4 py-3 sm:py-3.5 rounded-xl bg-bg-card/90 border border-border hover:border-accent/40 hover:bg-bg-card-hover transition-all duration-200 shadow-sm hover:shadow-lg hover:shadow-accent/5 cursor-default"
+      className="group relative flex items-center justify-between px-3.5 sm:px-4 py-3 sm:py-3.5 rounded-xl bg-bg-card/90 border border-border hover:border-text-muted/30 hover:bg-bg-card-hover transition-all duration-200 shadow-sm hover:shadow-lg hover:shadow-black/5 cursor-default"
     >
       {/* Dynamic Cursor Glow */}
       <div

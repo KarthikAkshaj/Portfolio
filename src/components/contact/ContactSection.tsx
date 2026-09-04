@@ -140,7 +140,7 @@ export default function ContactSection() {
             {/* Live Clock Card */}
             <div className="p-5 rounded-2xl bg-bg-card border border-border flex items-center justify-between">
               <div className="flex items-center gap-3">
-                <div className="p-2.5 rounded-xl bg-accent/10 text-accent">
+                <div className="p-2.5 rounded-xl bg-bg-secondary text-text-muted">
                   <Clock size={20} />
                 </div>
                 <div>
@@ -170,7 +170,7 @@ export default function ContactSection() {
                     rel={card.label === "Email" ? undefined : "noopener noreferrer"}
                     className="flex items-center gap-3 min-w-0 flex-1"
                   >
-                    <div className="p-2.5 rounded-xl bg-bg-secondary border border-border group-hover:border-accent/40 group-hover:bg-accent/10 transition-colors">
+                    <div className="p-2.5 rounded-xl bg-bg-secondary border border-border group-hover:border-text-muted/30 transition-colors">
                       <Icon size={18} className="text-text-muted group-hover:text-accent transition-colors" />
                     </div>
                     <div className="min-w-0">
@@ -200,7 +200,7 @@ export default function ContactSection() {
           {/* Right Column: Interactive Message Composer */}
           <div className="lg:col-span-7 p-6 md:p-8 rounded-3xl bg-bg-card/90 border border-border-accent/40 backdrop-blur-2xl shadow-xl shadow-accent/5">
             <div className="flex items-center gap-2 text-text-primary text-lg font-bold mb-1">
-              <MessageSquare size={18} className="text-accent" />
+              <MessageSquare size={18} className="text-text-muted" />
               <span>Send a Direct Message</span>
             </div>
             <p className="text-sm text-text-muted mb-6">

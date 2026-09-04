@@ -101,7 +101,7 @@ export default function TimelineEntry({ entry, index }: TimelineEntryProps) {
                 <span>{entry.subtitle}</span>
               </span>
 
-              <h3 className="text-lg lg:text-xl font-bold text-text-primary mt-3 group-hover:text-accent transition-colors duration-200">
+              <h3 className="text-lg lg:text-xl font-bold text-text-primary mt-3">
                 {entry.title}
               </h3>
             </div>
@@ -111,7 +111,7 @@ export default function TimelineEntry({ entry, index }: TimelineEntryProps) {
                 {entry.tags.map((tag) => (
                   <span
                     key={tag}
-                    className="px-2.5 py-1 rounded-lg text-xs font-mono text-text-secondary bg-bg-secondary/60 border border-border/80 hover:border-accent/40 hover:text-text-primary hover:bg-accent/10 transition-all duration-200"
+                    className="px-2.5 py-1 rounded-lg text-xs font-mono text-text-secondary bg-bg-secondary/60 border border-border/80 hover:border-text-muted/40 hover:text-text-primary transition-all duration-200"
                   >
                     {tag}
                   </span>
