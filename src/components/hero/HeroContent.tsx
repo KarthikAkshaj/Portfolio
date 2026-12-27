@@ -71,7 +71,7 @@ export default function HeroContent({
             <span className="animate-ping absolute inline-flex h-full w-full rounded-full bg-emerald-400 opacity-75" />
             <span className="relative inline-flex rounded-full h-2 w-2 bg-emerald-500" />
           </span>
-          Open to Opportunities
+          Incoming SDE @ Amazon
         </span>
 
         <span className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full border border-border-soft bg-surface-soft text-on-soft text-xs font-mono font-medium">
@@ -91,7 +91,7 @@ export default function HeroContent({
       {/* Role */}
       <motion.p
         variants={itemVariants}
-        className="text-lg md:text-xl text-accent font-semibold mt-3 flex items-center gap-2"
+        className="text-lg md:text-xl text-accent font-semibold mt-3 flex items-center gap-2 dark:drop-shadow-[0_2px_10px_rgba(0,0,0,0.9)]"
       >
         <Terminal size={18} />
         {role}

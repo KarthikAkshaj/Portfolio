@@ -13,13 +13,13 @@ export default function HeroTerminal() {
 export const engineer = {
   name: "N. Karthik Akshaj",
   location: "Hyderabad, Telangana",
-  role: "Free-Agent",
+  role: "Incoming SDE @ Amazon",
   focus: ["Full-Stack Web", "Applied AI", "Algorithms & DSA"],
   ratings: {
     codeforces: "Expert (1600+)",
     codechef: "5-Star (2000+)"
   },
-  status: "Ready to build & ship 🚀"
+  status: "Loading next chapter... 🚀"
 };`;
 
   const runCode = () => {
@@ -107,7 +107,7 @@ export const engineer = {
           <span className="text-blue-600 dark:text-emerald-400">"Hyderabad, Telangana"</span>,
           <br />
           &nbsp;&nbsp;<span className="text-slate-700 dark:text-cyan-300 font-medium">role</span><span className="text-slate-400 dark:text-slate-300">:</span>{" "}
-          <span className="text-purple-600 dark:text-amber-300 font-semibold">"Free-Agent"</span>,
+          <span className="text-purple-600 dark:text-amber-300 font-semibold">"Incoming SDE @ Amazon"</span>,
           <br />
           &nbsp;&nbsp;<span className="text-slate-700 dark:text-cyan-300 font-medium">focus</span><span className="text-slate-400 dark:text-slate-300">:</span> [
           <span className="text-blue-600 dark:text-emerald-400">"Full-Stack Web"</span>,{" "}
@@ -125,7 +125,7 @@ export const engineer = {
           &nbsp;&nbsp;&#125;,
           <br />
           &nbsp;&nbsp;<span className="text-slate-700 dark:text-cyan-300 font-medium">status</span><span className="text-slate-400 dark:text-slate-300">:</span>{" "}
-          <span className="text-emerald-600 dark:text-emerald-400 font-medium">"Ready to build & ship 🚀"</span>
+          <span className="text-emerald-600 dark:text-emerald-400 font-medium">"Loading next chapter... 🚀"</span>
           <br />
           &#125;;
         </pre>
