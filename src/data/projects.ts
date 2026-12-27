@@ -15,6 +15,26 @@ export interface ProjectData {
 
 export const projects: ProjectData[] = [
   {
+    title: "Marquee",
+    subtitle: "Cinematic media tracker",
+    category: "fullstack",
+    featured: true,
+    whatItDoes:
+      "A multi-user web app that tracks anime, films, series, games, and custom shelves in one unified library.",
+    problemItSolves:
+      "Replaces scattered notes and Word documents with a single searchable, organized media library.",
+    description: [
+      "Built a recommendation system that ranks titles from ratings, tags, and user actions, with mood-based search across TMDB, AniList, and IGDB",
+      "Imports lists from .docx, .xlsx, .csv, MyAnimeList XML, and more, with deduplication, fuzzy cover matching, and franchise detection",
+      "Secured user data with Postgres row level security, Zod-validated Server Actions, and a per-request Content Security Policy",
+    ],
+    tech: ["Next.js", "React", "TypeScript", "Supabase", "PostgreSQL", "Tailwind CSS"],
+    metrics: [],
+    github: "https://github.com/KarthikAkshaj/Marquee",
+    live: "https://getmarquee.vercel.app",
+    period: "Sep 2026 – Present",
+  },
+  {
     title: "OwnChef",
     subtitle: "Smart Recipe Discovery & Pantry Sharing Platform",
     category: "fullstack",

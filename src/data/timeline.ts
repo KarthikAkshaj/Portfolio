@@ -40,11 +40,25 @@ export const timelineEntries: TimelineEntryData[] = [
     tags: ["Unscented Kalman Filters", "Random Forests", "BLE", "A* Routing", "GeoJSON"],
   },
   {
-    year: "Jul 2025 – Present",
+    year: "Jul 2025 – Jul 2026",
     title: "Shipping Products & Placement Grind",
     subtitle: "Full-Stack & Placements",
     description:
-      "Surviving the campus placement grind while architecting full-stack products (Easy-Clicks & OwnChef) — solving DSA problems by day and shipping production systems by night.",
+      "Survived the campus placement grind while architecting full-stack products (Easy-Clicks & OwnChef), solving DSA problems by day and shipping production systems by night.",
     tags: ["Full-Stack", "DSA & Placements", "SvelteKit 5", "Next.js", "PostgreSQL"],
+  },
+  {
+    year: "Jul 2026 – Jan 2027",
+    title: "The Loading Screen Before Amazon",
+    subtitle: "Exploring the Open World",
+    description:
+      "Took some time between college and work to learn new things, explore life beyond the code editor and build Marquee, a home for everything I watch and play.",
+    tags: ["Marquee", "Exploring", "Learning", "Next.js", "Supabase"],
+  },
+  {
+    year: "Jan 2027",
+    title: "Incoming Software Development Engineer",
+    subtitle: "Amazon",
+    description: "Starting at Amazon in January 2027.",
   },
 ];
